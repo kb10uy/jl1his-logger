@@ -49,21 +49,24 @@
     <table class="w-full border-collapse text-sm">
         <thead>
             <tr class="text-left text-2xs text-muted">
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_oauth_client()}</th
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_oauth_client()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_tokens_logbooks()}
+                </th>
+                <th
+                    scope="col"
+                    class="border-b border-border px-3 py-1.5 font-medium max-md:hidden"
                 >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_tokens_logbooks()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium max-md:hidden"
-                    >{m.settings_oauth_granted()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_tokens_last_used()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5"
-                    ><span class="sr-only">{m.settings_tokens_actions()}</span></th
-                >
+                    {m.settings_oauth_granted()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_tokens_last_used()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5">
+                    <span class="sr-only">{m.settings_tokens_actions()}</span>
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -71,17 +74,17 @@
                 <tr class="border-b border-surface-2 last:border-b-0">
                     <td class="px-3 py-1.5">
                         <span class="block">{grant.client_name}</span>
-                        <span class="block font-mono text-2xs break-all text-muted"
-                            >{grant.redirect_host}</span
-                        >
+                        <span class="block font-mono text-2xs break-all text-muted">
+                            {grant.redirect_host}
+                        </span>
                     </td>
                     <td class="px-3 py-1.5">{logbookNames(grant.logbook_ids)}</td>
-                    <td class="px-3 py-1.5 font-mono text-muted max-md:hidden"
-                        >{grant.created_at.slice(0, 10)}</td
-                    >
-                    <td class="px-3 py-1.5 font-mono text-muted"
-                        >{grant.last_used_at?.slice(0, 10) ?? m.settings_never()}</td
-                    >
+                    <td class="px-3 py-1.5 font-mono text-muted max-md:hidden">
+                        {grant.created_at.slice(0, 10)}
+                    </td>
+                    <td class="px-3 py-1.5 font-mono text-muted">
+                        {grant.last_used_at?.slice(0, 10) ?? m.settings_never()}
+                    </td>
                     <td class="px-3 py-1 text-right">
                         <Button
                             size="sm"
@@ -89,15 +92,17 @@
                             onclick={() => {
                                 removing = grant;
                                 confirming = true;
-                            }}>{m.settings_oauth_remove()}</Button
+                            }}
                         >
+                            {m.settings_oauth_remove()}
+                        </Button>
                     </td>
                 </tr>
             {:else}
                 <tr>
-                    <td colspan="5" class="px-3 py-4 text-muted"
-                        >{grants === undefined ? m.common_loading() : m.settings_oauth_none()}</td
-                    >
+                    <td colspan="5" class="px-3 py-4 text-muted">
+                        {grants === undefined ? m.common_loading() : m.settings_oauth_none()}
+                    </td>
                 </tr>
             {/each}
         </tbody>

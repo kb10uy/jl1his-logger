@@ -69,8 +69,9 @@
 </script>
 
 {#snippet now(text: string)}
-    <span class="font-mono text-2xs break-words text-muted">{m.log_bulk_now({ values: text })}</span
-    >
+    <span class="font-mono text-2xs break-words text-muted">
+        {m.log_bulk_now({ values: text })}
+    </span>
 {/snippet}
 
 <aside
@@ -142,8 +143,9 @@
                         aria-label={m.log_bulk_remove_field()}
                         class="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted hover:text-text"
                         onclick={() => (edits = edits.filter((_, j) => j !== i))}
-                        ><Icon name="close" size={16} /></button
                     >
+                        <Icon name="close" size={16} />
+                    </button>
                 </div>
                 <div class="flex items-center gap-2">
                     {#if choices}
@@ -172,13 +174,13 @@
                     </label>
                 </div>
                 {#if problems[i] === 'name'}
-                    <span role="alert" class="text-2xs text-error-text"
-                        >{m.log_bulk_bad_name()}</span
-                    >
+                    <span role="alert" class="text-2xs text-error-text">
+                        {m.log_bulk_bad_name()}
+                    </span>
                 {:else if problems[i] === 'repeated'}
-                    <span role="alert" class="text-2xs text-error-text"
-                        >{m.log_bulk_repeated()}</span
-                    >
+                    <span role="alert" class="text-2xs text-error-text">
+                        {m.log_bulk_repeated()}
+                    </span>
                 {:else if name !== ''}
                     {@render now(distribution(known, name))}
                 {/if}
@@ -202,18 +204,18 @@
     <div class="flex flex-col gap-1.5 rounded-lg border border-border bg-bg p-2.5">
         <span class="eyebrow">{m.log_bulk_changes()}</span>
         {#each summary as [name, value] (name)}
-            <span class="font-mono text-2xs break-words"
-                >{name} → {value === '' ? m.log_bulk_removed() : value}</span
-            >
+            <span class="font-mono text-2xs break-words">
+                {name} → {value === '' ? m.log_bulk_removed() : value}
+            </span>
         {:else}
             <span class="text-2xs text-muted">{m.log_bulk_nothing()}</span>
         {/each}
     </div>
 
     <div class="flex gap-2">
-        <button type="button" class="h-9 rounded-md border border-border px-3.5" onclick={reset}
-            >{m.log_reset()}</button
-        >
+        <button type="button" class="h-9 rounded-md border border-border px-3.5" onclick={reset}>
+            {m.log_reset()}
+        </button>
         <button
             type="button"
             disabled={isEmpty(change) || blocked || busy}
@@ -221,8 +223,10 @@
             onclick={() => {
                 onapply(change);
                 reset();
-            }}>{m.log_bulk_apply({ count })}</button
+            }}
         >
+            {m.log_bulk_apply({ count })}
+        </button>
     </div>
     <span class="text-2xs text-muted">
         {m.log_bulk_help()}

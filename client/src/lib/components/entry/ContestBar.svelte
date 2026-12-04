@@ -52,8 +52,8 @@
     <div class="flex-1"></div>
     <div class="flex flex-col items-end gap-1">
         <span class="text-2xs text-muted">{m.entry_next_stx()}</span>
-        <strong class="flex h-8 items-center font-mono text-md font-semibold"
-            >{(contest.includeRst ? rstSent : '') + sent || m.entry_nothing()}</strong
-        >
+        <strong class="flex h-8 items-center font-mono text-md font-semibold">
+            {(contest.includeRst ? rstSent : '') + sent || m.entry_nothing()}
+        </strong>
     </div>
 </section>

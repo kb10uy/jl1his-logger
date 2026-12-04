@@ -28,8 +28,10 @@
                     onclick={() => {
                         toasts.dismiss(toast.id);
                         action.run();
-                    }}>{action.label}</button
+                    }}
                 >
+                    {action.label}
+                </button>
             {/if}
             <button
                 type="button"

@@ -12,8 +12,8 @@
     {/if}
     <span class="text-muted">{lookupLine(lookup)}</span>
     {#if lookup.previous.count > 0}
-        <span class="rounded-sm bg-info-bg px-1.5 py-px text-2xs text-info"
-            >{m.entry_worked_before({ count: lookup.previous.count })}</span
-        >
+        <span class="rounded-sm bg-info-bg px-1.5 py-px text-2xs text-info">
+            {m.entry_worked_before({ count: lookup.previous.count })}
+        </span>
     {/if}
 </div>

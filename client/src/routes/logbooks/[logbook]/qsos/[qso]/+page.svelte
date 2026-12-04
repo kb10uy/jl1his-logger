@@ -186,8 +186,10 @@
         <Button
             variant="primary"
             disabled={saving || problem !== undefined || qso?.deleted_at !== null}
-            onclick={save}>{saving ? m.common_saving() : m.common_save()}</Button
+            onclick={save}
         >
+            {saving ? m.common_saving() : m.common_save()}
+        </Button>
     {/snippet}
 </PageHeader>
 
@@ -204,8 +206,10 @@
                 <button
                     type="button"
                     class="ml-2 font-semibold underline"
-                    onclick={() => reset(conflict!)}>{m.entry_editor_load_theirs()}</button
+                    onclick={() => reset(conflict!)}
                 >
+                    {m.entry_editor_load_theirs()}
+                </button>
             </Notice>
         {/if}
         {#if saveError}
@@ -229,9 +233,9 @@
                     bind:value={draft.call}
                 />
                 {#if entity}
-                    <span class="text-2xs text-muted"
-                        >{entity.name} · DXCC {entity.dxcc ?? '—'} · CQ {entity.cq_zone} · ITU {entity.itu_zone}</span
-                    >
+                    <span class="text-2xs text-muted">
+                        {entity.name} · DXCC {entity.dxcc ?? '—'} · CQ {entity.cq_zone} · ITU {entity.itu_zone}
+                    </span>
                 {/if}
             </Field>
             <div class="grid grid-cols-2 gap-3">
@@ -387,15 +391,15 @@
                 </div>
                 <div class="flex justify-between text-sm text-muted">
                     <span>{m.entry_editor_lotw()}</span>
-                    <span class="font-mono"
-                        >{qso.fields.LOTW_QSL_SENT || '—'} / {qso.fields.LOTW_QSL_RCVD || '—'}</span
-                    >
+                    <span class="font-mono">
+                        {qso.fields.LOTW_QSL_SENT || '—'} / {qso.fields.LOTW_QSL_RCVD || '—'}
+                    </span>
                 </div>
                 <div class="flex justify-between text-sm text-muted">
                     <span>{m.entry_editor_eqsl()}</span>
-                    <span class="font-mono"
-                        >{qso.fields.EQSL_QSL_SENT || '—'} / {qso.fields.EQSL_QSL_RCVD || '—'}</span
-                    >
+                    <span class="font-mono">
+                        {qso.fields.EQSL_QSL_SENT || '—'} / {qso.fields.EQSL_QSL_RCVD || '—'}
+                    </span>
                 </div>
             </fieldset>
 
@@ -406,10 +410,10 @@
                 </div>
                 <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     {#each station as [name, value] (name)}
-                        <span
-                            ><span class="font-mono text-2xs text-muted">{name}</span>
-                            <span class="font-mono">{value}</span></span
-                        >
+                        <span>
+                            <span class="font-mono text-2xs text-muted">{name}</span>
+                            <span class="font-mono">{value}</span>
+                        </span>
                     {/each}
                 </div>
                 <span class="text-2xs text-muted">{m.entry_editor_baked()}</span>
@@ -441,9 +445,9 @@
                     <div
                         class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] items-center gap-2"
                     >
-                        <label for={`e-extra-name-${i}`} class="sr-only"
-                            >{m.entry_adif_field()}</label
-                        >
+                        <label for={`e-extra-name-${i}`} class="sr-only">
+                            {m.entry_adif_field()}
+                        </label>
                         <input
                             id={`e-extra-name-${i}`}
                             list="e-adif-fields"
@@ -465,16 +469,17 @@
                             aria-label={m.entry_remove_field()}
                             class="inline-flex size-10 items-center justify-center rounded-lg bg-none text-muted hover:bg-surface-2"
                             onclick={() => draft?.extra.splice(i, 1)}
-                            ><Icon name="close" size={16} /></button
                         >
+                            <Icon name="close" size={16} />
+                        </button>
                     </div>
                 {:else}
                     <span class="text-2xs text-muted">{m.entry_editor_none()}</span>
                 {/each}
                 <div>
-                    <Button onclick={() => draft?.extra.push({ name: '', value: '' })}
-                        >{m.entry_add_adif_field()}</Button
-                    >
+                    <Button onclick={() => draft?.extra.push({ name: '', value: '' })}>
+                        {m.entry_add_adif_field()}
+                    </Button>
                 </div>
                 <datalist id="e-adif-fields">
                     {#each extraFieldNames(logbook.area) as name (name)}
@@ -491,8 +496,10 @@
                 <button
                     type="button"
                     class="h-10 rounded-lg border border-error bg-transparent font-medium text-error"
-                    onclick={() => (confirmDelete = true)}>{m.entry_editor_delete_qso()}</button
+                    onclick={() => (confirmDelete = true)}
                 >
+                    {m.entry_editor_delete_qso()}
+                </button>
             {/if}
         </form>
     {:else}

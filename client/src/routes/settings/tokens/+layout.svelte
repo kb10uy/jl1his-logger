@@ -20,8 +20,10 @@
                 page.url.pathname === tab.href
                     ? 'border-accent bg-selected font-semibold text-accent'
                     : 'border-border bg-bg text-text'
-            ]}>{tab.label}</a
+            ]}
         >
+            {tab.label}
+        </a>
     {/each}
 </nav>
 

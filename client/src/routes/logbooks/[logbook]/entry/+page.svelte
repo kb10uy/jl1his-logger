@@ -209,8 +209,9 @@
             variant="toggle"
             pressed={settings.contest.enabled}
             onclick={() => (settings.contest.enabled = !settings.contest.enabled)}
-            >{m.field_contest()}</Button
         >
+            {m.field_contest()}
+        </Button>
     {/snippet}
     {#snippet toolbar()}
         <EntryEquipment {session} oninstrument={() => (entry.txPwr = '')} />
@@ -239,9 +240,9 @@
                     <span class="text-2xs text-muted">{m.field_date_utc()}</span>
                     <div class="flex items-center gap-3 font-mono tabular">
                         <span class="text-base text-muted">{clock.date}</span>
-                        <span class={['text-md font-semibold', locked && 'text-warn']}
-                            >{clock.time}</span
-                        >
+                        <span class={['text-md font-semibold', locked && 'text-warn']}>
+                            {clock.time}
+                        </span>
                         <div class="flex-1"></div>
                         <Button
                             variant="toggle"
@@ -249,8 +250,9 @@
                             class="font-sans"
                             pressed={locked !== undefined}
                             onclick={() => (locked = locked ? undefined : new Date())}
-                            >{m.entry_lock_time()}</Button
                         >
+                            {m.entry_lock_time()}
+                        </Button>
                     </div>
                 </div>
 
@@ -328,8 +330,9 @@
                             <a
                                 class="ml-1 font-medium text-warn"
                                 href={`/logbooks/${logbookId}?q=${encodeURIComponent(`base:"${call}"`)}`}
-                                >{m.entry_show_in_log()}</a
                             >
+                                {m.entry_show_in_log()}
+                            </a>
                         </Notice>
                     {/if}
                 </div>
@@ -338,10 +341,9 @@
                     <span class="text-2xs text-muted max-md:hidden">{m.field_rst()}</span>
                     <div class="grid grid-cols-2 gap-2.5 md:flex md:items-center md:gap-3">
                         <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-3">
-                            <label for="rsts" class="text-2xs text-muted"
-                                ><span class="md:hidden">{'RST '}</span
-                                >{m.entry_sent_short()}</label
-                            >
+                            <label for="rsts" class="text-2xs text-muted">
+                                <span class="md:hidden">{'RST '}</span>{m.entry_sent_short()}
+                            </label>
                             <input
                                 id="rsts"
                                 inputmode="numeric"
@@ -352,10 +354,9 @@
                         <div
                             class="flex flex-col gap-1 md:ml-2 md:flex-row md:items-center md:gap-3"
                         >
-                            <label for="rstr" class="text-2xs text-muted"
-                                ><span class="md:hidden">{'RST '}</span
-                                >{m.entry_rcvd_short()}</label
-                            >
+                            <label for="rstr" class="text-2xs text-muted">
+                                <span class="md:hidden">{'RST '}</span>{m.entry_rcvd_short()}
+                            </label>
                             <input
                                 id="rstr"
                                 inputmode="numeric"
@@ -376,11 +377,12 @@
                             <output
                                 aria-label={m.entry_sent_number()}
                                 class="inline-flex h-10 min-w-24 items-center rounded-lg border border-dashed border-border px-3 font-mono text-lg"
-                                >{sentShown}</output
                             >
-                            <label for="srx" class="ml-2 text-2xs text-muted"
-                                >{m.entry_rcvd_short()}</label
-                            >
+                                {sentShown}
+                            </output>
+                            <label for="srx" class="ml-2 text-2xs text-muted">
+                                {m.entry_rcvd_short()}
+                            </label>
                             <input
                                 id="srx"
                                 required
@@ -429,9 +431,9 @@
                     <div class="grid grid-cols-2 gap-2.5 md:flex md:items-center md:gap-3">
                         {#if area}
                             <div class="flex flex-col gap-1">
-                                <label for="area" class="text-2xs text-muted md:hidden"
-                                    >{area.label}</label
-                                >
+                                <label for="area" class="text-2xs text-muted md:hidden">
+                                    {area.label}
+                                </label>
                                 <input
                                     id="area"
                                     placeholder={lookup?.previous.fields[area.name] ??
@@ -444,9 +446,9 @@
                             </div>
                         {/if}
                         <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-3">
-                            <label for="qsl" class={['text-2xs text-muted', !area && 'md:hidden']}
-                                >QSL</label
-                            >
+                            <label for="qsl" class={['text-2xs text-muted', !area && 'md:hidden']}>
+                                QSL
+                            </label>
                             <select
                                 id="qsl"
                                 class="control h-10 w-full rounded-lg text-base md:w-48"
@@ -475,21 +477,22 @@
                 <details class="group">
                     <summary
                         class="-ml-2 inline-flex cursor-pointer list-none items-center gap-1 rounded-md px-2 py-1 text-sm text-muted hover:bg-surface-2 hover:text-text [&::-webkit-details-marker]:hidden"
-                        >{m.entry_extra_fields()}{#if extraCount > 0}<span
-                                >&nbsp;· {extraCount}</span
-                            >{/if}<Icon
+                    >
+                        {m.entry_extra_fields()}{#if extraCount > 0}<span>
+                                &nbsp;· {extraCount}
+                            </span>{/if}<Icon
                             name="chevron"
                             size={14}
                             class="transition-transform group-open:rotate-180"
-                        /></summary
-                    >
+                        />
+                    </summary>
                     <div class="flex flex-col gap-2.5 pt-2.5">
                         <div
                             class="grid gap-1 md:grid-cols-[96px_minmax(0,1fr)] md:items-center md:gap-3"
                         >
-                            <label for="tx-pwr" class="text-2xs text-muted"
-                                >{m.entry_tx_power_w()}</label
-                            >
+                            <label for="tx-pwr" class="text-2xs text-muted">
+                                {m.entry_tx_power_w()}
+                            </label>
                             <input
                                 id="tx-pwr"
                                 inputmode="decimal"
@@ -513,9 +516,9 @@
                             <div
                                 class="grid grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-2 md:gap-3"
                             >
-                                <label for={`extra-name-${i}`} class="sr-only"
-                                    >{m.entry_adif_field()}</label
-                                >
+                                <label for={`extra-name-${i}`} class="sr-only">
+                                    {m.entry_adif_field()}
+                                </label>
                                 <input
                                     id={`extra-name-${i}`}
                                     list="adif-fields"
@@ -526,9 +529,9 @@
                                     class="control h-9 w-full rounded-lg px-2 font-mono text-2xs uppercase"
                                     bind:value={extra.name}
                                 />
-                                <label for={`extra-value-${i}`} class="sr-only"
-                                    >{m.entry_value()}</label
-                                >
+                                <label for={`extra-value-${i}`} class="sr-only">
+                                    {m.entry_value()}
+                                </label>
                                 <input
                                     id={`extra-value-${i}`}
                                     class="control h-9 rounded-lg px-2.5"
@@ -539,14 +542,15 @@
                                     aria-label={m.entry_remove_field()}
                                     class="inline-flex size-10 items-center justify-center rounded-lg bg-none text-muted hover:bg-surface-2"
                                     onclick={() => entry.extra.splice(i, 1)}
-                                    ><Icon name="close" size={16} /></button
                                 >
+                                    <Icon name="close" size={16} />
+                                </button>
                             </div>
                         {/each}
                         <div>
-                            <Button onclick={() => entry.extra.push({ name: '', value: '' })}
-                                >{m.entry_add_adif_field()}</Button
-                            >
+                            <Button onclick={() => entry.extra.push({ name: '', value: '' })}>
+                                {m.entry_add_adif_field()}
+                            </Button>
                         </div>
                         <datalist id="adif-fields">
                             {#each extraFieldNames(area) as name (name)}
@@ -559,22 +563,23 @@
                 <div
                     class="mt-1 flex flex-wrap items-center justify-end gap-3 max-md:sticky max-md:bottom-[84px] max-md:z-10 max-md:-mx-4 max-md:flex-nowrap max-md:border-t max-md:border-border max-md:bg-surface max-md:px-4 max-md:py-2.5"
                 >
-                    <span class="flex-1 text-2xs text-info max-md:hidden"
-                        >{entry.call !== '' ? problem : ''}</span
-                    >
-                    <Button size="lg" class="max-md:h-12" onclick={clear}
-                        >{m.common_clear()}
-                        <kbd class="kbd text-muted max-md:hidden">Esc</kbd></Button
-                    >
+                    <span class="flex-1 text-2xs text-info max-md:hidden">
+                        {entry.call !== '' ? problem : ''}
+                    </span>
+                    <Button size="lg" class="max-md:h-12" onclick={clear}>
+                        {m.common_clear()}
+                        <kbd class="kbd text-muted max-md:hidden">Esc</kbd>
+                    </Button>
                     <Button
                         type="submit"
                         variant="primary"
                         size="xl"
                         class="font-semibold max-md:h-12 max-md:flex-1"
                         disabled={problem !== undefined || stationId === '' || session.logging}
-                        >{m.entry_log_qso()}
-                        <kbd class="kbd opacity-80">↵</kbd></Button
                     >
+                        {m.entry_log_qso()}
+                        <kbd class="kbd opacity-80">↵</kbd>
+                    </Button>
                 </div>
             </form>
 
@@ -589,16 +594,18 @@
                                 href={`/logbooks/${logbookId}?qso=${q.id}&q=${encodeURIComponent(`base:"${call}"`)}`}
                                 class="flex items-center gap-3 border-b border-surface-2 px-3 py-2 text-sm text-text no-underline last:border-b-0 compact:px-2 compact:py-0.5"
                             >
-                                <span class="font-mono text-muted"
-                                    >{isoDate(q.fields.QSO_DATE)} {hhmm(q.fields.TIME_ON)}</span
-                                >
+                                <span class="font-mono text-muted">
+                                    {isoDate(q.fields.QSO_DATE)}
+                                    {hhmm(q.fields.TIME_ON)}
+                                </span>
                                 <span class="font-mono">{q.fields.BAND} {q.fields.MODE}</span>
                                 <span class="flex-1"></span>
                                 {#if isToday(q)}
                                     <span
                                         class="rounded bg-warn-bg px-1.5 text-2xs font-semibold text-warn"
-                                        >{m.entry_today()}</span
                                     >
+                                        {m.entry_today()}
+                                    </span>
                                 {:else}
                                     <QslBadge
                                         value={q.fields.QSL_RCVD}

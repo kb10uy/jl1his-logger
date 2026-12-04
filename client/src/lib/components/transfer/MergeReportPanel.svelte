@@ -51,11 +51,11 @@
     />
 </div>
 {#if report.not_confirmations > 0}
-    <span class="text-2xs text-muted"
-        >{m.transfer_qsl_not_confirmations({
+    <span class="text-2xs text-muted">
+        {m.transfer_qsl_not_confirmations({
             records: m.common_record_count({ count: report.not_confirmations })
-        })}</span
-    >
+        })}
+    </span>
 {/if}
 <RecordList
     title={m.transfer_qsl_ambiguous()}
@@ -78,19 +78,19 @@
     items={report.invalid.map((i) => ({ record: i.record, text: i.error }))}
 />
 {#if report.skipped.length > 0}
-    <Notice
-        >{m.transfer_qsl_skipped_notice({
+    <Notice>
+        {m.transfer_qsl_skipped_notice({
             qsos: m.common_qso_count({ count: report.skipped.length })
-        })}</Notice
-    >
+        })}
+    </Notice>
 {/if}
 {#if differencesText(report.differences)}
     <details class="rounded-lg border border-border px-3">
-        <summary class="flex h-10 cursor-pointer items-center text-sm"
-            >{m.transfer_qsl_differences({
+        <summary class="flex h-10 cursor-pointer items-center text-sm">
+            {m.transfer_qsl_differences({
                 differences: differencesText(report.differences)
-            })}</summary
-        >
+            })}
+        </summary>
         <p class="pb-3 text-sm text-muted">{m.transfer_qsl_differences_help()}</p>
     </details>
 {/if}

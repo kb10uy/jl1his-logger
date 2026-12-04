@@ -85,9 +85,9 @@
     <div class="flex items-center justify-between gap-2">
         <span class="eyebrow">QSO</span>
         <div class="flex gap-2">
-            <Button size="sm" href={`/logbooks/${logbook.logbook.id}/qsos/${qso.id}`}
-                >{m.common_edit()}</Button
-            >
+            <Button size="sm" href={`/logbooks/${logbook.logbook.id}/qsos/${qso.id}`}>
+                {m.common_edit()}
+            </Button>
             <button
                 type="button"
                 aria-label={m.log_detail_close()}
@@ -105,9 +105,9 @@
     {/if}
     <div class="flex flex-col gap-1">
         <span class="font-mono text-2xl font-semibold tracking-wide">{f.CALL}</span>
-        <span class="text-muted"
-            >{entity?.name ?? f.COUNTRY ?? (entity === undefined ? '…' : '—')}</span
-        >
+        <span class="text-muted">
+            {entity?.name ?? f.COUNTRY ?? (entity === undefined ? '…' : '—')}
+        </span>
     </div>
     <dl class="m-0 grid grid-cols-2 gap-x-3 gap-y-2 text-sm wrap-anywhere">
         <div class="flex flex-col gap-0.5">
@@ -220,22 +220,21 @@
     {/if}
     {#if others.length > 0}
         <details class="rounded-lg border border-border bg-bg p-2.5 text-sm">
-            <summary class="cursor-pointer"
-                >{m.log_detail_other_fields({ count: others.length })}</summary
-            >
+            <summary class="cursor-pointer">
+                {m.log_detail_other_fields({ count: others.length })}
+            </summary>
             <div class="mt-2 flex flex-col gap-1">
                 {#each others as [name, value] (name)}
-                    <span class="break-all whitespace-pre-line"
-                        ><span class="font-mono text-2xs text-muted">{name}</span>
-                        {value}</span
-                    >
+                    <span class="break-all whitespace-pre-line">
+                        <span class="font-mono text-2xs text-muted">{name}</span>
+                        {value}
+                    </span>
                 {/each}
             </div>
         </details>
     {/if}
     <div class="flex-1"></div>
-    <span class="font-mono text-2xs text-muted"
-        >{qso.id} · {m.log_detail_rev({ revision: qso.revision })} · {qso.updated_by_callsign ??
-            ''}</span
-    >
+    <span class="font-mono text-2xs text-muted">
+        {qso.id} · {m.log_detail_rev({ revision: qso.revision })} · {qso.updated_by_callsign ?? ''}
+    </span>
 </aside>

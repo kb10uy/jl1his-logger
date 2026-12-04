@@ -22,8 +22,9 @@
         <div class="flex flex-wrap items-center gap-2">
             <code
                 class="min-w-0 flex-1 rounded bg-bg px-2 py-1.5 font-mono text-sm break-all text-text select-all"
-                >{url}</code
             >
+                {url}
+            </code>
             <Button size="sm" onclick={copy}>{m.common_copy()}</Button>
         </div>
     </div>

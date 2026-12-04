@@ -98,17 +98,17 @@
             {instrument === undefined ? m.stations_instrument_new() : instrument.name}
         </h2>
         {#if instrument?.archived_at}
-            <span class="text-2xs text-muted"
-                >{m.stations_archived_on({ date: instrument.archived_at.slice(0, 10) })}</span
-            >
+            <span class="text-2xs text-muted">
+                {m.stations_archived_on({ date: instrument.archived_at.slice(0, 10) })}
+            </span>
         {/if}
         {#if instrument}
             {#if instrument.archived_at}
                 <Button size="sm" onclick={() => setArchived(false)}>{m.stations_restore()}</Button>
             {:else}
-                <Button size="sm" variant="danger" onclick={() => setArchived(true)}
-                    >{m.common_archive()}</Button
-                >
+                <Button size="sm" variant="danger" onclick={() => setArchived(true)}>
+                    {m.common_archive()}
+                </Button>
             {/if}
         {/if}
     </div>
@@ -157,8 +157,9 @@
                         : m.stations_remove_field()}
                     class="inline-flex size-9 items-center justify-center rounded-md text-muted hover:text-text"
                     onclick={() => (draft.extra = draft.extra.filter((_, j) => j !== i))}
-                    ><Icon name="close" size={16} /></button
                 >
+                    <Icon name="close" size={16} />
+                </button>
             </div>
         {/each}
 
@@ -167,8 +168,9 @@
             <Button
                 size="sm"
                 onclick={() => (draft.extra = [...draft.extra, { name: '', value: '' }])}
-                >{m.stations_instrument_add_field()}</Button
             >
+                {m.stations_instrument_add_field()}
+            </Button>
             <datalist id="in-adif-fields">
                 {#each FIELD_NAMES as name (name)}
                     <option value={name}></option>
@@ -192,20 +194,21 @@
                   : ''}
         </span>
         {#if instrument}
-            <Button disabled={!changed || saving} onclick={() => (draft = draftOf(instrument))}
-                >{m.stations_revert()}</Button
-            >
+            <Button disabled={!changed || saving} onclick={() => (draft = draftOf(instrument))}>
+                {m.stations_revert()}
+            </Button>
         {/if}
         <Button
             type="submit"
             variant="primary"
             disabled={!changed || problem !== undefined || saving}
-            >{saving
+        >
+            {saving
                 ? m.common_saving()
                 : instrument === undefined
                   ? m.stations_instrument_create()
-                  : m.common_save()}</Button
-        >
+                  : m.common_save()}
+        </Button>
     </div>
 </form>
 

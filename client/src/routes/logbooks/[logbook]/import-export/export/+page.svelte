@@ -154,9 +154,9 @@
             {/each}
         </select>
         {#if draft.split === 'custom'}
-            <label for="exp-split-fields" class="text-2xs text-muted"
-                >{m.transfer_split_fields()}</label
-            >
+            <label for="exp-split-fields" class="text-2xs text-muted">
+                {m.transfer_split_fields()}
+            </label>
             <input
                 id="exp-split-fields"
                 class="control h-9 font-mono uppercase"
@@ -167,9 +167,9 @@
                 bind:value={draft.customSplit}
             />
             {#if custom.unknown.length > 0}
-                <Notice tone="error" class="col-span-2"
-                    >{m.transfer_split_fields_unknown({ names: custom.unknown.join(', ') })}</Notice
-                >
+                <Notice tone="error" class="col-span-2">
+                    {m.transfer_split_fields_unknown({ names: custom.unknown.join(', ') })}
+                </Notice>
             {/if}
         {/if}
         <label for="exp-encoding" class="text-2xs text-muted">{m.transfer_encoding()}</label>
@@ -186,9 +186,9 @@
                 {/each}
             </select>
         {:else}
-            <label for="exp-unencodable" class="text-2xs text-muted"
-                >{m.transfer_unencodable()}</label
-            >
+            <label for="exp-unencodable" class="text-2xs text-muted">
+                {m.transfer_unencodable()}
+            </label>
             <select id="exp-unencodable" class="control h-9" bind:value={draft.unencodable}>
                 {#each unencodables as u (u.value)}
                     <option value={u.value}>{u.label}</option>
@@ -197,9 +197,9 @@
         {/if}
     </ExportForm>
     {#if fields}
-        <span class="text-2xs text-muted"
-            >{m.transfer_qsl_mark_note({ sent: fields[0], date: fields[1] })}</span
-        >
+        <span class="text-2xs text-muted">
+            {m.transfer_qsl_mark_note({ sent: fields[0], date: fields[1] })}
+        </span>
     {/if}
 </section>
 

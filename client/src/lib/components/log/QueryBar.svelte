@@ -127,8 +127,10 @@
                     'h-9 rounded-md border border-border px-3',
                     showHelp ? 'bg-surface-2' : 'bg-surface'
                 ]}
-                onclick={() => (showHelp = !showHelp)}>{m.log_syntax()}</button
+                onclick={() => (showHelp = !showHelp)}
             >
+                {m.log_syntax()}
+            </button>
         {/if}
     </div>
 
@@ -160,14 +162,16 @@
                 ]}
                 title={token.error?.message}
             >
-                <span class={c.tone === 'error' ? 'font-mono text-error-text' : 'text-muted'}
-                    >{c.label}</span
-                >
+                <span class={c.tone === 'error' ? 'font-mono text-error-text' : 'text-muted'}>
+                    {c.label}
+                </span>
                 <span
                     class={c.tone === 'negated' || c.tone === 'error'
                         ? 'font-medium text-error-text'
-                        : 'text-muted'}>{c.op}</span
+                        : 'text-muted'}
                 >
+                    {c.op}
+                </span>
                 {#if c.value}
                     <span class="font-mono font-medium">{c.value}</span>
                 {/if}
@@ -186,8 +190,10 @@
                 class={[
                     'shrink-0 rounded-md border border-dashed border-border px-2.5 text-muted',
                     compact ? 'h-8' : 'h-8'
-                ]}>{m.log_add_condition()}</DropdownMenu.Trigger
+                ]}
             >
+                {m.log_add_condition()}
+            </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
                 <DropdownMenu.Content
                     align="start"
@@ -207,9 +213,9 @@
             </DropdownMenu.Portal>
         </DropdownMenu.Root>
         {#if chips.length > 0 && !compact}
-            <button type="button" class="h-8 px-2 text-info" onclick={() => set('')}
-                >{m.log_clear_all()}</button
-            >
+            <button type="button" class="h-8 px-2 text-info" onclick={() => set('')}>
+                {m.log_clear_all()}
+            </button>
         {/if}
         {#if aside && !compact}
             <div class="flex-1"></div>

@@ -35,18 +35,18 @@
                     <span class="min-w-0 break-words">{item.text}</span>
                     {#if qsoHref && item.ids}
                         {#each item.ids as id, n (id)}
-                            <a href={qsoHref(id)} class="font-sans"
-                                >{m.transfer_record_qso({ index: n + 1 })}</a
-                            >
+                            <a href={qsoHref(id)} class="font-sans">
+                                {m.transfer_record_qso({ index: n + 1 })}
+                            </a>
                         {/each}
                     {/if}
                 </li>
             {/each}
             {#if items.length > shown.length}
                 <li>
-                    <button type="button" class="font-sans text-info" onclick={() => (all = true)}
-                        >{m.transfer_show_all({ count: items.length })}</button
-                    >
+                    <button type="button" class="font-sans text-info" onclick={() => (all = true)}>
+                        {m.transfer_show_all({ count: items.length })}
+                    </button>
                 </li>
             {/if}
         </ul>

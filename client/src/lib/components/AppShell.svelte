@@ -176,8 +176,10 @@
                 aria-label={collapsed ? m.shell_expand_sidebar() : m.shell_collapse_sidebar()}
                 title={collapsed ? m.shell_expand_sidebar() : m.shell_collapse_sidebar()}
                 class="inline-flex size-8 items-center justify-center rounded-md bg-none text-muted hover:bg-surface-2/60 hover:text-text"
-                onclick={toggle}><Icon name={collapsed ? 'expand' : 'collapse'} /></button
+                onclick={toggle}
             >
+                <Icon name={collapsed ? 'expand' : 'collapse'} />
+            </button>
         </div>
         {#each groups as group, i (i)}
             {#each group as item (item.href)}
@@ -228,24 +230,26 @@
                 <span
                     title={who}
                     class="font-mono text-2xs font-semibold text-text [writing-mode:vertical-rl]"
-                    >{session.me?.callsign}</span
                 >
+                    {session.me?.callsign}
+                </span>
                 <button
                     type="button"
                     aria-label={m.shell_sign_out()}
                     title={m.shell_sign_out()}
                     class="inline-flex size-8 items-center justify-center rounded-md text-muted hover:text-text"
-                    onclick={signOut}><Icon name="signout" size={16} /></button
+                    onclick={signOut}
                 >
+                    <Icon name="signout" size={16} />
+                </button>
             </div>
         {:else}
             <div class="flex flex-col gap-1.5 border-t border-border p-3 text-2xs text-muted">
                 {@render logbookMenu()}
                 {#if status !== undefined}
-                    <span class="flex items-center gap-2"
-                        ><span class={['size-2 rounded-full', statusColor]}
-                        ></span>{statusText}</span
-                    >
+                    <span class="flex items-center gap-2">
+                        <span class={['size-2 rounded-full', statusColor]}></span>{statusText}
+                    </span>
                 {/if}
                 <span class="flex items-center justify-between gap-2">
                     <span>{who}</span>
@@ -254,8 +258,10 @@
                         aria-label={m.shell_sign_out()}
                         title={m.shell_sign_out()}
                         class="inline-flex size-7 items-center justify-center rounded-md text-muted hover:text-text"
-                        onclick={signOut}><Icon name="signout" size={16} /></button
+                        onclick={signOut}
                     >
+                        <Icon name="signout" size={16} />
+                    </button>
                 </span>
             </div>
         {/if}
@@ -274,19 +280,22 @@
                     })}
                     title={logbook?.name ?? m.nav_logbook()}
                     class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-bg text-text"
-                    ><Icon name="logbook" /></DropdownMenu.Trigger
                 >
+                    <Icon name="logbook" />
+                </DropdownMenu.Trigger>
             {:else}
                 <DropdownMenu.Trigger
                     class="mb-1 flex h-8 items-center justify-between gap-2 rounded-md border border-border bg-bg px-2.5 text-sm text-text"
                 >
-                    <span class="min-w-0 truncate font-semibold"
-                        >{logbook?.name ?? m.nav_logbook()}</span
-                    >
+                    <span class="min-w-0 truncate font-semibold">
+                        {logbook?.name ?? m.nav_logbook()}
+                    </span>
                     <span
                         class="flex shrink-0 items-center gap-1 text-2xs whitespace-nowrap text-muted"
-                        >{m.nav_logbook()} <Icon name="chevron" size={12} /></span
                     >
+                        {m.nav_logbook()}
+                        <Icon name="chevron" size={12} />
+                    </span>
                 </DropdownMenu.Trigger>
             {/if}
             <DropdownMenu.Portal>

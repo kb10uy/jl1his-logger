@@ -24,7 +24,9 @@
                     ? 'border-accent bg-selected font-semibold text-accent'
                     : 'border-border bg-bg'
             ]}
-            onclick={() => (value = tab.id)}>{tab.label}</button
+            onclick={() => (value = tab.id)}
         >
+            {tab.label}
+        </button>
     {/each}
 </div>

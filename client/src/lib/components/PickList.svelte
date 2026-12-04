@@ -86,9 +86,9 @@
             ]}
         >
             <span class="min-w-0 flex-1 truncate">{item.name}</span>
-            <span class="shrink-0 font-mono text-sm font-normal text-muted md:text-2xs"
-                >{detail(item)}</span
-            >
+            <span class="shrink-0 font-mono text-sm font-normal text-muted md:text-2xs">
+                {detail(item)}
+            </span>
         </a>
     </div>
 {/snippet}
@@ -118,9 +118,9 @@
             />
         </div>
         {#if filtering}
-            <span class="px-0.5 text-2xs text-muted" aria-live="polite"
-                >{m.stations_filter_count({ shown: active.length, total })}</span
-            >
+            <span class="px-0.5 text-2xs text-muted" aria-live="polite">
+                {m.stations_filter_count({ shown: active.length, total })}
+            </span>
         {/if}
     </div>
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -135,8 +135,9 @@
             <details bind:open={archivedOpen}>
                 <summary
                     class="flex h-14 cursor-pointer items-center px-3 text-2xs text-muted md:h-8"
-                    >{m.stations_archived_count({ count: archived.length })}</summary
                 >
+                    {m.stations_archived_count({ count: archived.length })}
+                </summary>
                 {#each archived as item (item.id)}
                     {@render row(item)}
                 {/each}

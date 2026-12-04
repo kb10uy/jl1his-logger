@@ -16,6 +16,8 @@
             tone === 'ok' && 'text-ok',
             tone === 'warn' && 'text-warn',
             tone === 'error' && 'text-error-text'
-        ]}>{typeof value === 'number' ? formatNumber(value) : value}</span
+        ]}
     >
+        {typeof value === 'number' ? formatNumber(value) : value}
+    </span>
 </div>

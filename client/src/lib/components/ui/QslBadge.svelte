@@ -18,5 +18,7 @@
         tone === 'warn' && 'bg-warn-bg text-warn',
         tone === 'none' && 'bg-surface-2 text-muted',
         qslDimmed(value) && 'opacity-50'
-    ]}>{label ?? qslValue(value)}</span
+    ]}
 >
+    {label ?? qslValue(value)}
+</span>

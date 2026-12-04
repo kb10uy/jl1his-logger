@@ -224,8 +224,9 @@
             variant="toggle"
             pressed={settings.contest.enabled}
             onclick={() => (settings.contest.enabled = !settings.contest.enabled)}
-            >{m.field_contest()}</Button
         >
+            {m.field_contest()}
+        </Button>
     {/snippet}
     {#snippet toolbar()}
         <EntryEquipment {session} />
@@ -262,8 +263,10 @@
                         class={[
                             'font-mono text-2xl leading-none font-semibold tracking-[0.04em]',
                             draft.call === undefined && 'text-muted'
-                        ]}>{draft.call ?? '—'}</span
+                        ]}
                     >
+                        {draft.call ?? '—'}
+                    </span>
                     {#if lookup && lookup.call === draft.call}
                         <span></span>
                         <LookupSummary {lookup} />
@@ -275,10 +278,10 @@
                     </span>
                     <span class="text-2xs text-muted">{m.field_mode()}</span>
                     <div class="flex min-w-0 items-center gap-2.5">
-                        <span class="min-w-0 flex-1 font-mono text-md"
-                            >{draft.mode}
-                            <span class="text-muted">{draft.submode}</span></span
-                        >
+                        <span class="min-w-0 flex-1 font-mono text-md">
+                            {draft.mode}
+                            <span class="text-muted">{draft.submode}</span>
+                        </span>
                         <FrequencyFavorites
                             tuning={draft}
                             onselect={(favorite) =>
@@ -294,34 +297,36 @@
                         />
                     </div>
                     <span class="text-2xs text-muted">{m.field_rst()}</span>
-                    <span class="flex flex-wrap items-center gap-x-1.5 font-mono text-md"
-                        ><span class="font-sans text-2xs text-muted">{m.voice_sent()}</span>
+                    <span class="flex flex-wrap items-center gap-x-1.5 font-mono text-md">
+                        <span class="font-sans text-2xs text-muted">{m.voice_sent()}</span>
                         {draft.rstSent}
                         <span class="ml-3 font-sans text-2xs text-muted">{m.voice_rcvd()}</span>
-                        {draft.rstRcvd}</span
-                    >
+                        {draft.rstRcvd}
+                    </span>
                     {#if settings.contest.enabled || draft.received !== undefined}
                         <span class="text-2xs text-muted">{m.voice_number()}</span>
-                        <span class="flex flex-wrap items-center gap-x-1.5 font-mono text-md"
-                            >{#if settings.contest.enabled}<span
-                                    class="font-sans text-2xs text-muted">{m.voice_sent()}</span
+                        <span class="flex flex-wrap items-center gap-x-1.5 font-mono text-md">
+                            {#if settings.contest.enabled}<span
+                                    class="font-sans text-2xs text-muted"
                                 >
+                                    {m.voice_sent()}
+                                </span>
                                 {sent || '—'}
-                                <span class="ml-3 font-sans text-2xs text-muted"
-                                    >{m.voice_rcvd()}</span
-                                >
-                            {/if}<span class={draft.received === undefined ? 'text-info' : ''}
-                                >{draft.received ?? m.voice_say_number()}</span
-                            ></span
-                        >
+                                <span class="ml-3 font-sans text-2xs text-muted">
+                                    {m.voice_rcvd()}
+                                </span>
+                            {/if}<span class={draft.received === undefined ? 'text-info' : ''}>
+                                {draft.received ?? m.voice_say_number()}
+                            </span>
+                        </span>
                     {/if}
                     {#if extras.length > 0}
                         <span class="text-2xs text-muted">{m.voice_also()}</span>
                         <span class="flex flex-wrap gap-1.5">
                             {#each extras as extra (extra)}
-                                <span class="rounded-sm bg-surface-2 px-1.5 py-px text-2xs"
-                                    >{extra}</span
-                                >
+                                <span class="rounded-sm bg-surface-2 px-1.5 py-px text-2xs">
+                                    {extra}
+                                </span>
                             {/each}
                         </span>
                     {/if}
@@ -351,9 +356,9 @@
                         </form>
                         <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4">
                             <div class="flex flex-col gap-1">
-                                <label for="voice-call" class="text-2xs text-muted"
-                                    >{m.field_call()}</label
-                                >
+                                <label for="voice-call" class="text-2xs text-muted">
+                                    {m.field_call()}
+                                </label>
                                 <input
                                     id="voice-call"
                                     autocomplete="off"
@@ -365,9 +370,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-freq" class="text-2xs text-muted"
-                                    >{m.voice_freq_mhz()}</label
-                                >
+                                <label for="voice-freq" class="text-2xs text-muted">
+                                    {m.voice_freq_mhz()}
+                                </label>
                                 <input
                                     id="voice-freq"
                                     inputmode="decimal"
@@ -381,9 +386,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-band" class="text-2xs text-muted"
-                                    >{m.field_band()}</label
-                                >
+                                <label for="voice-band" class="text-2xs text-muted">
+                                    {m.field_band()}
+                                </label>
                                 <BandSelect
                                     id="voice-band"
                                     value={draft.band}
@@ -391,9 +396,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-mode" class="text-2xs text-muted"
-                                    >{m.field_mode()}</label
-                                >
+                                <label for="voice-mode" class="text-2xs text-muted">
+                                    {m.field_mode()}
+                                </label>
                                 <ModeSelect
                                     id="voice-mode"
                                     mode={draft.mode}
@@ -403,9 +408,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-rsts" class="text-2xs text-muted"
-                                    >{m.field_rst_sent()}</label
-                                >
+                                <label for="voice-rsts" class="text-2xs text-muted">
+                                    {m.field_rst_sent()}
+                                </label>
                                 <input
                                     id="voice-rsts"
                                     inputmode="numeric"
@@ -419,9 +424,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-rstr" class="text-2xs text-muted"
-                                    >{m.field_rst_rcvd()}</label
-                                >
+                                <label for="voice-rstr" class="text-2xs text-muted">
+                                    {m.field_rst_rcvd()}
+                                </label>
                                 <input
                                     id="voice-rstr"
                                     inputmode="numeric"
@@ -435,9 +440,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-name" class="text-2xs text-muted"
-                                    >{m.field_name()}</label
-                                >
+                                <label for="voice-name" class="text-2xs text-muted">
+                                    {m.field_name()}
+                                </label>
                                 <input
                                     id="voice-name"
                                     maxlength={FREE_TEXT_MAX_LENGTH}
@@ -447,9 +452,9 @@
                                 />
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="voice-qth" class="text-2xs text-muted"
-                                    >{m.field_qth()}</label
-                                >
+                                <label for="voice-qth" class="text-2xs text-muted">
+                                    {m.field_qth()}
+                                </label>
                                 <input
                                     id="voice-qth"
                                     maxlength={FREE_TEXT_MAX_LENGTH}
@@ -463,29 +468,35 @@
                 {/if}
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="flex-[1_1_200px] text-2xs text-info max-md:basis-full"
-                        >{draft.call !== undefined ? problem : ''}</span
-                    >
+                    <span class="flex-[1_1_200px] text-2xs text-info max-md:basis-full">
+                        {draft.call !== undefined ? problem : ''}
+                    </span>
                     <Button
                         size="lg"
                         variant="toggle"
                         class="max-md:order-2 max-md:flex-1"
                         pressed={correcting}
-                        onclick={() => (correcting = !correcting)}>{m.voice_correct()}</Button
+                        onclick={() => (correcting = !correcting)}
                     >
+                        {m.voice_correct()}
+                    </Button>
                     <Button
                         size="lg"
                         variant="ghost"
                         class="border! border-border max-md:order-1 max-md:flex-1"
-                        onclick={discard}>{m.common_discard()}</Button
+                        onclick={discard}
                     >
+                        {m.common_discard()}
+                    </Button>
                     <Button
                         variant="primary"
                         size="xl"
                         class="font-semibold max-md:order-3 max-md:basis-full"
                         disabled={problem !== undefined || stationId === '' || session.logging}
-                        onclick={() => void logDraft()}>{m.voice_log_qso()}</Button
+                        onclick={() => void logDraft()}
                     >
+                        {m.voice_log_qso()}
+                    </Button>
                 </div>
 
                 <WarningList {warnings} />
@@ -503,36 +514,37 @@
                     <PttButton {voice} />
                 {:else}
                     <div class="flex min-w-0 flex-[1_1_240px] flex-col gap-0.5">
-                        <strong class="font-semibold"
-                            >{voice.engine === 'loading'
+                        <strong class="font-semibold">
+                            {voice.engine === 'loading'
                                 ? m.voice_engine_loading()
-                                : m.voice_engine_not_loaded()}</strong
-                        >
-                        <span class={voice.engine === 'error' ? 'text-error-text' : 'text-muted'}
-                            >{voice.engine === 'error'
+                                : m.voice_engine_not_loaded()}
+                        </strong>
+                        <span class={voice.engine === 'error' ? 'text-error-text' : 'text-muted'}>
+                            {voice.engine === 'error'
                                 ? voice.engineError
-                                : m.voice_engine_offline_hint()}</span
-                        >
+                                : m.voice_engine_offline_hint()}
+                        </span>
                     </div>
                     <Button
                         variant="primary"
                         size="lg"
                         disabled={voice.engine === 'loading'}
                         onclick={() => void voice.loadEngine()}
-                        >{#if voice.engine === 'loading'}<Icon
+                    >
+                        {#if voice.engine === 'loading'}<Icon
                                 name="spinner"
                                 size={16}
                             />{/if}{voice.engine === 'error'
                             ? m.common_try_again()
-                            : m.voice_load()}</Button
-                    >
+                            : m.voice_load()}
+                    </Button>
                 {/if}
                 <div class="flex w-full items-center gap-2 text-2xs text-muted">
-                    <span
-                        >Vosk · {LANGUAGE_LABELS[voice.settings.language]()} · {ENGINE_TEXT[
+                    <span>
+                        Vosk · {LANGUAGE_LABELS[voice.settings.language]()} · {ENGINE_TEXT[
                             voice.engine
-                        ]()}</span
-                    >
+                        ]()}
+                    </span>
                     <a href="/settings/voice">{m.voice_change_language()}</a>
                 </div>
             </section>
@@ -549,9 +561,9 @@
                 </div>
                 {#if voice.heard}
                     <p class="text-base leading-snug">{voice.heard.heard}</p>
-                    <span class={['text-2xs', voice.heard.ok ? 'text-muted' : 'text-error-text']}
-                        >{voice.heard.message}</span
-                    >
+                    <span class={['text-2xs', voice.heard.ok ? 'text-muted' : 'text-error-text']}>
+                        {voice.heard.message}
+                    </span>
                 {:else}
                     <p class="text-muted">
                         {m.voice_heard_hint()}
@@ -581,8 +593,10 @@
                                     class={[
                                         'max-w-[50%] text-right',
                                         u.ok ? 'text-ok' : 'text-error-text'
-                                    ]}>{u.message}</span
+                                    ]}
                                 >
+                                    {u.message}
+                                </span>
                             </div>
                         {/each}
                     </div>

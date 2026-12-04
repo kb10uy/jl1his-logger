@@ -83,9 +83,9 @@
         </SettingsField>
     </div>
     <div class="flex flex-wrap items-center justify-end gap-3">
-        <Button type="submit" variant="primary" disabled={adding || callsign.trim() === ''}
-            >{adding ? m.admin_users_adding() : m.admin_users_add()}</Button
-        >
+        <Button type="submit" variant="primary" disabled={adding || callsign.trim() === ''}>
+            {adding ? m.admin_users_adding() : m.admin_users_add()}
+        </Button>
     </div>
     {#if added}
         <RegistrationLink callsign={added.callsign} url={added.url} />
@@ -96,18 +96,18 @@
     <table class="w-full border-collapse text-sm">
         <thead>
             <tr class="text-left text-2xs text-muted">
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_users_callsign()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_users_role()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_users_state()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 text-right font-medium"
-                    >{m.admin_users_passkeys()}</th
-                >
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_users_callsign()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_users_role()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_users_state()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 text-right font-medium">
+                    {m.admin_users_passkeys()}
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -119,8 +119,10 @@
                             class={[
                                 'font-mono font-semibold',
                                 user.disabled_at !== null && 'text-muted'
-                            ]}>{user.callsign}</a
+                            ]}
                         >
+                            {user.callsign}
+                        </a>
                         {#if user.id === session.me?.id}
                             <span class="ml-1 text-2xs text-muted">{m.admin_users_you()}</span>
                         {/if}
@@ -131,15 +133,17 @@
                             'px-3 py-1.5',
                             user.disabled_at !== null && 'text-muted',
                             user.disabled_at === null && user.passkeys === 0 && 'text-warn'
-                        ]}>{stateOf(user)}</td
+                        ]}
                     >
+                        {stateOf(user)}
+                    </td>
                     <td class="px-3 py-1.5 text-right font-mono tabular">{user.passkeys}</td>
                 </tr>
             {:else}
                 <tr>
-                    <td colspan="4" class="px-3 py-4 text-muted"
-                        >{users === undefined ? m.common_loading() : m.admin_users_none()}</td
-                    >
+                    <td colspan="4" class="px-3 py-4 text-muted">
+                        {users === undefined ? m.common_loading() : m.admin_users_none()}
+                    </td>
                 </tr>
             {/each}
         </tbody>

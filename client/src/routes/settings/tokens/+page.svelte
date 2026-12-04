@@ -115,9 +115,9 @@
         {#if problem && name !== ''}
             <span class="mr-auto text-2xs text-muted">{problem}</span>
         {/if}
-        <Button type="submit" variant="primary" disabled={problem !== undefined || issuing}
-            >{issuing ? m.settings_tokens_issuing() : m.settings_tokens_issue()}</Button
-        >
+        <Button type="submit" variant="primary" disabled={problem !== undefined || issuing}>
+            {issuing ? m.settings_tokens_issuing() : m.settings_tokens_issue()}
+        </Button>
     </div>
     {#if plaintext}
         <Notice tone="info">
@@ -126,8 +126,9 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <code
                         class="min-w-0 flex-1 rounded bg-bg px-2 py-1.5 font-mono text-sm break-all text-text select-all"
-                        >{plaintext}</code
                     >
+                        {plaintext}
+                    </code>
                     <Button size="sm" onclick={copy}>{m.common_copy()}</Button>
                 </div>
             </div>
@@ -139,18 +140,18 @@
     <table class="w-full border-collapse text-sm">
         <thead>
             <tr class="text-left text-2xs text-muted">
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_tokens_name()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_tokens_logbooks()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.settings_tokens_last_used()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5"
-                    ><span class="sr-only">{m.settings_tokens_actions()}</span></th
-                >
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_tokens_name()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_tokens_logbooks()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.settings_tokens_last_used()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5">
+                    <span class="sr-only">{m.settings_tokens_actions()}</span>
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -158,9 +159,9 @@
                 <tr class="border-b border-surface-2 last:border-b-0">
                     <td class="px-3 py-1.5">{token.name}</td>
                     <td class="px-3 py-1.5">{logbookNames(token.logbook_ids)}</td>
-                    <td class="px-3 py-1.5 font-mono text-muted"
-                        >{token.last_used_at?.slice(0, 10) ?? m.settings_never()}</td
-                    >
+                    <td class="px-3 py-1.5 font-mono text-muted">
+                        {token.last_used_at?.slice(0, 10) ?? m.settings_never()}
+                    </td>
                     <td class="px-3 py-1 text-right">
                         <Button
                             size="sm"
@@ -168,15 +169,17 @@
                             onclick={() => {
                                 revoking = token;
                                 confirming = true;
-                            }}>{m.settings_tokens_revoke()}</Button
+                            }}
                         >
+                            {m.settings_tokens_revoke()}
+                        </Button>
                     </td>
                 </tr>
             {:else}
                 <tr>
-                    <td colspan="4" class="px-3 py-4 text-muted"
-                        >{tokens === undefined ? m.common_loading() : m.settings_tokens_none()}</td
-                    >
+                    <td colspan="4" class="px-3 py-4 text-muted">
+                        {tokens === undefined ? m.common_loading() : m.settings_tokens_none()}
+                    </td>
                 </tr>
             {/each}
         </tbody>

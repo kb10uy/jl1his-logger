@@ -42,11 +42,11 @@
             </AlertDialog.Description>
             {#if challenge !== undefined}
                 <label class="flex flex-col gap-1 text-2xs text-muted">
-                    <span
-                        ><Slotted text={m.common_type_to_confirm({ name: SLOT })}
-                            ><span class="font-mono text-text">{challenge}</span></Slotted
-                        ></span
-                    >
+                    <span>
+                        <Slotted text={m.common_type_to_confirm({ name: SLOT })}>
+                            <span class="font-mono text-text">{challenge}</span>
+                        </Slotted>
+                    </span>
                     <input
                         class="control h-9 font-mono"
                         autocomplete="off"
@@ -58,8 +58,9 @@
             <div class="mt-2 flex justify-end gap-2">
                 <AlertDialog.Cancel
                     class="h-8 rounded-md border border-border bg-transparent px-3.5 text-text"
-                    >{m.common_cancel()}</AlertDialog.Cancel
                 >
+                    {m.common_cancel()}
+                </AlertDialog.Cancel>
                 <AlertDialog.Action
                     disabled={!ready}
                     class={[
@@ -69,8 +70,10 @@
                     onclick={() => {
                         open = false;
                         onconfirm();
-                    }}>{confirm}</AlertDialog.Action
+                    }}
                 >
+                    {confirm}
+                </AlertDialog.Action>
             </div>
         </AlertDialog.Content>
     </AlertDialog.Portal>

@@ -126,8 +126,10 @@
                                     section === current?.section
                                         ? 'bg-surface-2 font-semibold text-accent'
                                         : 'text-text hover:bg-surface-2/60'
-                                ]}>{section.label}</a
+                                ]}
                             >
+                                {section.label}
+                            </a>
                         {/each}
                     </div>
                 </section>

@@ -45,9 +45,9 @@
         <span class="flex flex-wrap items-center gap-x-2">
             <span class="font-medium">{KIND_LABELS[run.kind]()}</span>
             {#if run.batches.length > 1}
-                <span class="text-2xs text-muted"
-                    >{m.transfer_export_files({ count: run.batches.length })}</span
-                >
+                <span class="text-2xs text-muted">
+                    {m.transfer_export_files({ count: run.batches.length })}
+                </span>
             {:else if run.batches[0].label}
                 <span class="font-mono text-2xs text-muted">{run.batches[0].label}</span>
             {/if}
@@ -84,13 +84,13 @@
                             >
                                 {@render head(run)}
                                 {#if recordOnly(run.kind)}
-                                    <span class="text-2xs text-muted"
-                                        >{m.transfer_batch_record_only()}</span
-                                    >
+                                    <span class="text-2xs text-muted">
+                                        {m.transfer_batch_record_only()}
+                                    </span>
                                 {:else if run.pending > 0}
-                                    <span class="text-2xs text-warn"
-                                        >{m.transfer_export_pending({ count: run.pending })}</span
-                                    >
+                                    <span class="text-2xs text-warn">
+                                        {m.transfer_export_pending({ count: run.pending })}
+                                    </span>
                                 {:else}
                                     <span class="text-2xs text-ok">{m.transfer_export_done()}</span>
                                 {/if}
@@ -108,19 +108,21 @@
                                             disabled={busy}
                                             class="h-8 rounded-md border border-accent px-3 text-sm font-semibold text-accent disabled:opacity-60"
                                             onclick={() => onapplyall(run)}
-                                            >{working === run.id
+                                        >
+                                            {working === run.id
                                                 ? m.transfer_batch_marking()
                                                 : m.transfer_export_mark_all({
                                                       count: run.pending
-                                                  })}</button
-                                        >
+                                                  })}
+                                        </button>
                                         <button
                                             type="button"
                                             disabled={busy}
                                             class="h-8 rounded-md border border-border px-3 text-sm text-muted disabled:opacity-60"
                                             onclick={() => ondismissall(run)}
-                                            >{m.transfer_export_dismiss_all()}</button
                                         >
+                                            {m.transfer_export_dismiss_all()}
+                                        </button>
                                     </div>
                                 {/if}
                                 <div class="overflow-x-auto">
@@ -130,18 +132,21 @@
                                                 <th
                                                     scope="col"
                                                     class="border-b border-border px-2 py-1.5 font-medium"
-                                                    >{m.transfer_batch_file()}</th
                                                 >
+                                                    {m.transfer_batch_file()}
+                                                </th>
                                                 <th
                                                     scope="col"
                                                     class="border-b border-border px-2 py-1.5 text-right font-medium"
-                                                    >{m.transfer_batch_qsos()}</th
                                                 >
+                                                    {m.transfer_batch_qsos()}
+                                                </th>
                                                 <th
                                                     scope="col"
                                                     class="border-b border-border px-2 py-1.5 font-medium"
-                                                    >{m.transfer_batch_state()}</th
                                                 >
+                                                    {m.transfer_batch_state()}
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -151,11 +156,12 @@
                                                 >
                                                     <td
                                                         class="px-2 py-1.5 font-mono whitespace-nowrap"
-                                                        >{batch.label ?? '—'}</td
                                                     >
-                                                    <td class="px-2 py-1.5 text-right font-mono"
-                                                        >{batch.qso_count}</td
-                                                    >
+                                                        {batch.label ?? '—'}
+                                                    </td>
+                                                    <td class="px-2 py-1.5 text-right font-mono">
+                                                        {batch.qso_count}
+                                                    </td>
                                                     <td class="px-2 py-1.5 whitespace-nowrap">
                                                         <BatchState
                                                             {batch}
@@ -181,8 +187,10 @@
                 type="button"
                 disabled={busy}
                 class="self-start px-1 text-sm text-info disabled:opacity-60"
-                onclick={onmore}>{m.transfer_show_more({ count: list.total - runs.length })}</button
+                onclick={onmore}
             >
+                {m.transfer_show_more({ count: list.total - runs.length })}
+            </button>
         {/if}
     </section>
 {/if}

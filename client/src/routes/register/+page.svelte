@@ -58,10 +58,9 @@
             <h1 class="text-xl font-semibold">{m.register_title()}</h1>
             {#if ceremony}
                 <p class="text-muted">
-                    <Slotted text={m.register_for({ callsign: SLOT })}
-                        ><span class="font-mono font-semibold text-text">{ceremony.callsign}</span
-                        ></Slotted
-                    >
+                    <Slotted text={m.register_for({ callsign: SLOT })}>
+                        <span class="font-mono font-semibold text-text">{ceremony.callsign}</span>
+                    </Slotted>
                 </p>
             {/if}
         </div>

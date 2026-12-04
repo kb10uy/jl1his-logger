@@ -93,8 +93,9 @@
                     type="submit"
                     variant="primary"
                     disabled={!nameChanged || name.trim() === '' || renaming}
-                    >{renaming ? m.common_saving() : m.common_save()}</Button
                 >
+                    {renaming ? m.common_saving() : m.common_save()}
+                </Button>
             </div>
         {/if}
     </SettingsSection>
@@ -134,13 +135,14 @@
                         <Button
                             size="sm"
                             onclick={() => (draft = { name: preset.name, label: preset.label })}
-                            >{preset.label}
-                            <span class="font-mono text-2xs text-muted">{preset.name}</span></Button
                         >
+                            {preset.label}
+                            <span class="font-mono text-2xs text-muted">{preset.name}</span>
+                        </Button>
                     {/each}
-                    <Button size="sm" onclick={() => (draft = { name: '', label: '' })}
-                        >{m.common_none()}</Button
-                    >
+                    <Button size="sm" onclick={() => (draft = { name: '', label: '' })}>
+                        {m.common_none()}
+                    </Button>
                 </div>
             {/if}
         </fieldset>
@@ -157,15 +159,17 @@
         {#if canEdit}
             <div class="flex flex-wrap items-center justify-end gap-3">
                 {#if changed}
-                    <span class="mr-auto text-2xs text-muted">{m.settings_area_keeps_values()}</span
-                    >
+                    <span class="mr-auto text-2xs text-muted">
+                        {m.settings_area_keeps_values()}
+                    </span>
                 {/if}
                 <Button
                     type="submit"
                     variant="primary"
                     disabled={!changed || problem !== undefined || saving}
-                    >{saving ? m.common_saving() : m.common_save()}</Button
                 >
+                    {saving ? m.common_saving() : m.common_save()}
+                </Button>
             </div>
         {/if}
     </SettingsSection>

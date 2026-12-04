@@ -37,9 +37,9 @@
     {#each BAND_GROUPS as group (group.label)}
         <optgroup label={groupLabel(group.label)}>
             {#each group.bands as band (band.name)}
-                <option value={band.name}
-                    >{detailed ? `${band.name} · ${band.label}` : band.name}</option
-                >
+                <option value={band.name}>
+                    {detailed ? `${band.name} · ${band.label}` : band.name}
+                </option>
             {/each}
         </optgroup>
     {/each}

@@ -91,18 +91,22 @@
                 : m.shell_offline()}
             {outbox.items.length > 0 ? ` · ${m.common_unsent({ count: outbox.items.length })}` : ''}
         </span>
-        <span
-            ><Slotted
+        <span>
+            <Slotted
                 text={m.more_signed_in_as({
                     callsign: SLOT,
                     role: roleLabel(session.me?.role ?? '')
-                })}><span class="font-mono text-text">{session.me?.callsign}</span></Slotted
-            ></span
-        >
+                })}
+            >
+                <span class="font-mono text-text">{session.me?.callsign}</span>
+            </Slotted>
+        </span>
     </div>
     <button
         type="button"
         class="h-10 rounded-lg border border-border bg-surface-2 font-medium"
-        onclick={signOut}>{m.shell_sign_out()}</button
+        onclick={signOut}
     >
+        {m.shell_sign_out()}
+    </button>
 </main>

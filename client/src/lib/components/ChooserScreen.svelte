@@ -108,9 +108,9 @@
 >
     {#snippet actions()}
         {#if canCreate && (selected === undefined || desktop.current)}
-            <Button variant="primary" href={`${root}/new`} class="max-md:w-9 max-md:px-0"
-                ><Icon name="plus" /><span class="max-md:sr-only">{words.new}</span></Button
-            >
+            <Button variant="primary" href={`${root}/new`} class="max-md:w-9 max-md:px-0">
+                <Icon name="plus" /><span class="max-md:sr-only">{words.new}</span>
+            </Button>
         {/if}
     {/snippet}
 </PageHeader>

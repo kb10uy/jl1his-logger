@@ -83,9 +83,9 @@
                         }}
                         onpointermove={() => (active = i)}
                     >
-                        <span class="w-9 shrink-0 text-right font-mono text-muted tabular"
-                            >{match.code}</span
-                        >
+                        <span class="w-9 shrink-0 text-right font-mono text-muted tabular">
+                            {match.code}
+                        </span>
                         <span class="min-w-0 truncate">{match.name}</span>
                     </li>
                 {/each}

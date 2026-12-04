@@ -126,9 +126,9 @@
             </div>
             <div class="flex flex-wrap items-center justify-end gap-3">
                 <span class="mr-auto text-2xs text-muted">{m.settings_members_must_exist()}</span>
-                <Button type="submit" variant="primary" disabled={adding || callsign.trim() === ''}
-                    >{m.settings_members_add()}</Button
-                >
+                <Button type="submit" variant="primary" disabled={adding || callsign.trim() === ''}>
+                    {m.settings_members_add()}
+                </Button>
             </div>
         </SettingsSection>
     {:else}
@@ -140,14 +140,14 @@
             <div
                 class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-surface-2 px-3 py-2 last:border-b-0"
             >
-                <span class={['font-mono font-semibold', member.disabled && 'text-muted']}
-                    >{member.callsign}</span
-                >
+                <span class={['font-mono font-semibold', member.disabled && 'text-muted']}>
+                    {member.callsign}
+                </span>
                 <span class="min-w-0 flex-1 text-2xs text-muted">{note(member)}</span>
                 {#if canEdit}
-                    <label for={`role-${member.user_id}`} class="sr-only"
-                        >{m.settings_members_role_of({ callsign: member.callsign })}</label
-                    >
+                    <label for={`role-${member.user_id}`} class="sr-only">
+                        {m.settings_members_role_of({ callsign: member.callsign })}
+                    </label>
                     <select
                         id={`role-${member.user_id}`}
                         class="control h-8"
@@ -165,8 +165,10 @@
                         onclick={() => {
                             removing = member;
                             confirming = true;
-                        }}>{m.common_remove()}</Button
+                        }}
                     >
+                        {m.common_remove()}
+                    </Button>
                 {:else}
                     <span class="text-sm">{roleLabel(member.role)}</span>
                 {/if}

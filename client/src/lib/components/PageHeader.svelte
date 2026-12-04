@@ -56,15 +56,19 @@
                     href={back.href}
                     onclick={back.onclick}
                     aria-label={back.label}
-                    class={backClass(back.always)}><Icon name="back" size={22} /></a
+                    class={backClass(back.always)}
                 >
+                    <Icon name="back" size={22} />
+                </a>
             {:else}
                 <button
                     type="button"
                     onclick={back.onclick}
                     aria-label={back.label}
-                    class={backClass(back.always)}><Icon name="back" size={22} /></button
+                    class={backClass(back.always)}
                 >
+                    <Icon name="back" size={22} />
+                </button>
             {/if}
         {/if}
         <div class="flex min-w-0 flex-1 flex-col">

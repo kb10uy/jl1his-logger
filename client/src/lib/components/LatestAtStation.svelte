@@ -49,19 +49,20 @@
         >
             <div class="flex items-center gap-3">
                 <Icon name="offline" size={16} class="text-warn" />
-                <span class="flex-1"
-                    ><strong class="font-semibold text-warn"
-                        >{m.common_unsent({ count: unsent.length })}</strong
-                    >
-                    <span class="text-muted">{m.latest_kept_here()}</span></span
-                >
+                <span class="flex-1">
+                    <strong class="font-semibold text-warn">
+                        {m.common_unsent({ count: unsent.length })}
+                    </strong>
+                    <span class="text-muted">{m.latest_kept_here()}</span>
+                </span>
                 <button
                     type="button"
                     disabled={outbox.sending}
                     class="h-8 rounded-md border border-warn px-3 font-semibold text-warn"
                     onclick={onsendnow}
-                    >{outbox.sending ? m.common_sending() : m.common_send_now()}</button
                 >
+                    {outbox.sending ? m.common_sending() : m.common_send_now()}
+                </button>
             </div>
             {#each unsent.filter((i) => i.error) as item (item.id)}
                 <div class="flex items-center gap-2 text-2xs">
@@ -70,8 +71,10 @@
                     <button
                         type="button"
                         class="text-error-text"
-                        onclick={() => outbox.discard(item.id)}>{m.common_discard()}</button
+                        onclick={() => outbox.discard(item.id)}
                     >
+                        {m.common_discard()}
+                    </button>
                 </div>
             {/each}
         </section>
@@ -80,8 +83,10 @@
         <h2 class="eyebrow">{m.latest_title()}</h2>
         <a
             href={`/logbooks/${logbookId}?q=${encodeURIComponent(`station:"${stationName}"`)}`}
-            class="text-sm no-underline">{m.latest_open_in_log()}</a
+            class="text-sm no-underline"
         >
+            {m.latest_open_in_log()}
+        </a>
     </div>
     <div class="overflow-x-auto rounded-lg border border-border bg-surface">
         <table class="w-full border-collapse text-sm">
@@ -93,17 +98,19 @@
                             class={[
                                 'border-b border-border px-3 py-2 font-medium',
                                 c.wide && 'max-md:hidden'
-                            ]}>{c.h}</th
+                            ]}
                         >
+                            {c.h}
+                        </th>
                     {/each}
                     {#if contest}
-                        <th scope="col" class="border-b border-border px-3 py-2 font-medium"
-                            >{m.field_number_sr()}</th
-                        >
+                        <th scope="col" class="border-b border-border px-3 py-2 font-medium">
+                            {m.field_number_sr()}
+                        </th>
                     {/if}
-                    <th scope="col" class="border-b border-border px-3 py-2"
-                        ><span class="sr-only">{m.latest_sync()}</span></th
-                    >
+                    <th scope="col" class="border-b border-border px-3 py-2">
+                        <span class="sr-only">{m.latest_sync()}</span>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -112,22 +119,22 @@
                     <tr
                         class="align-top [&>td]:border-b [&>td]:border-surface-2 [&>td]:px-3 [&>td]:py-2 compact:[&>td]:px-2 compact:[&>td]:py-0.5"
                     >
-                        <td class="font-mono whitespace-nowrap"
-                            ><span class="text-muted">{isoDate(f.QSO_DATE).slice(5)}</span>
-                            {hhmm(f.TIME_ON)}</td
-                        >
+                        <td class="font-mono whitespace-nowrap">
+                            <span class="text-muted">{isoDate(f.QSO_DATE).slice(5)}</span>
+                            {hhmm(f.TIME_ON)}
+                        </td>
                         <td class="font-mono text-base font-semibold">{f.CALL}</td>
-                        <td class="font-mono whitespace-nowrap max-md:hidden"
-                            >{f.BAND}
-                            {f.MODE} <span class="text-muted">{f.SUBMODE ?? ''}</span></td
-                        >
-                        <td class="font-mono whitespace-nowrap text-muted"
-                            >{pair(f.RST_SENT, f.RST_RCVD)}</td
-                        >
+                        <td class="font-mono whitespace-nowrap max-md:hidden">
+                            {f.BAND}
+                            {f.MODE} <span class="text-muted">{f.SUBMODE ?? ''}</span>
+                        </td>
+                        <td class="font-mono whitespace-nowrap text-muted">
+                            {pair(f.RST_SENT, f.RST_RCVD)}
+                        </td>
                         {#if contest}
-                            <td class="font-mono whitespace-nowrap"
-                                >{pair(f.STX_STRING, f.SRX_STRING)}</td
-                            >
+                            <td class="font-mono whitespace-nowrap">
+                                {pair(f.STX_STRING, f.SRX_STRING)}
+                            </td>
                         {/if}
                         <td class="text-right">
                             <span
@@ -140,11 +147,11 @@
                         </td>
                     </tr>
                 {:else}
-                    <tr
-                        ><td colspan="6" class="px-3 py-6 text-center text-muted"
-                            >{m.latest_empty()}</td
-                        ></tr
-                    >
+                    <tr>
+                        <td colspan="6" class="px-3 py-6 text-center text-muted">
+                            {m.latest_empty()}
+                        </td>
+                    </tr>
                 {/each}
             </tbody>
         </table>

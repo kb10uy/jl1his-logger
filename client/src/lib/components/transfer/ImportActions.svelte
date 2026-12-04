@@ -30,14 +30,16 @@
                 download(
                     fileName(logbookName, 'adif', new Date(), '-rejects'),
                     report.rejects ?? ''
-                )}>{m.transfer_download_rejects({ count: rejectCount(report) })}</Button
+                )}
         >
+            {m.transfer_download_rejects({ count: rejectCount(report) })}
+        </Button>
     {/if}
     <div class="flex-1"></div>
     {#if done !== undefined}
-        <span class="flex h-9 items-center rounded-md bg-ok-bg px-4 font-semibold text-ok"
-            >{done}</span
-        >
+        <span class="flex h-9 items-center rounded-md bg-ok-bg px-4 font-semibold text-ok">
+            {done}
+        </span>
     {:else}
         <Button variant="primary" size="lg" {disabled} onclick={onapply}>{label}</Button>
     {/if}

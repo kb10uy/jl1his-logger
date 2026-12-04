@@ -181,17 +181,17 @@
             {station === undefined ? m.stations_new() : station.name}
         </h2>
         {#if station?.archived_at}
-            <span class="text-2xs text-muted"
-                >{m.stations_archived_on({ date: station.archived_at.slice(0, 10) })}</span
-            >
+            <span class="text-2xs text-muted">
+                {m.stations_archived_on({ date: station.archived_at.slice(0, 10) })}
+            </span>
         {/if}
         {#if station && canEdit}
             {#if station.archived_at}
                 <Button size="sm" onclick={() => setArchived(false)}>{m.stations_restore()}</Button>
             {:else}
-                <Button size="sm" variant="danger" onclick={() => setArchived(true)}
-                    >{m.common_archive()}</Button
-                >
+                <Button size="sm" variant="danger" onclick={() => setArchived(true)}>
+                    {m.common_archive()}
+                </Button>
             {/if}
         {/if}
     </div>
@@ -268,8 +268,9 @@
                         aria-label={m.stations_remove_named({ name: park })}
                         class="inline-flex size-6 items-center justify-center rounded text-muted hover:text-text"
                         onclick={() => (draft.parks = draft.parks.filter((p) => p !== park))}
-                        ><Icon name="close" size={12} strokeWidth={2.5} /></button
                     >
+                        <Icon name="close" size={12} strokeWidth={2.5} />
+                    </button>
                 </span>
             {/each}
             <input
@@ -315,8 +316,9 @@
                         : m.stations_remove_field()}
                     class="inline-flex size-9 items-center justify-center rounded-md text-muted hover:text-text"
                     onclick={() => (draft.extra = draft.extra.filter((_, j) => j !== i))}
-                    ><Icon name="close" size={16} /></button
                 >
+                    <Icon name="close" size={16} />
+                </button>
             </div>
         {/each}
 
@@ -364,20 +366,21 @@
                       : ''}
             </span>
             {#if station}
-                <Button disabled={!changed || saving} onclick={() => (draft = draftOf(station))}
-                    >{m.stations_revert()}</Button
-                >
+                <Button disabled={!changed || saving} onclick={() => (draft = draftOf(station))}>
+                    {m.stations_revert()}
+                </Button>
             {/if}
             <Button
                 type="submit"
                 variant="primary"
                 disabled={!changed || problem !== undefined || saving}
-                >{saving
+            >
+                {saving
                     ? m.common_saving()
                     : station === undefined
                       ? m.stations_create()
-                      : m.common_save()}</Button
-            >
+                      : m.common_save()}
+            </Button>
         </div>
     {:else}
         <p class="text-2xs text-muted">{m.stations_owners_edit()}</p>

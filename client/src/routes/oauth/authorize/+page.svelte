@@ -111,12 +111,12 @@
                 <p role="alert" class="text-sm text-error-text">{error}</p>
             {/if}
             <div class="flex items-center justify-end gap-2">
-                <Button disabled={busy} onclick={() => leave(asked?.deny ?? '/')}
-                    >{m.oauth_deny()}</Button
-                >
-                <Button type="submit" variant="primary" disabled={busy || logbookIds.length === 0}
-                    >{busy ? m.oauth_allowing() : m.oauth_allow()}</Button
-                >
+                <Button disabled={busy} onclick={() => leave(asked?.deny ?? '/')}>
+                    {m.oauth_deny()}
+                </Button>
+                <Button type="submit" variant="primary" disabled={busy || logbookIds.length === 0}>
+                    {busy ? m.oauth_allowing() : m.oauth_allow()}
+                </Button>
             </div>
             <p class="text-2xs text-muted">{m.oauth_remove_hint()}</p>
         {/if}

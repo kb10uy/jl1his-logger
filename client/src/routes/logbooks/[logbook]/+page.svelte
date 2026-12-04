@@ -262,9 +262,9 @@
 
 {#snippet counts()}
     {#if outside > 0}
-        <button type="button" class="text-2xs text-info" onclick={() => log.search()}
-            >{m.log_new_outside({ count: outside })}</button
-        >
+        <button type="button" class="text-2xs text-info" onclick={() => log.search()}>
+            {m.log_new_outside({ count: outside })}
+        </button>
     {/if}
     <span class="text-sm text-muted">{matchText}</span>
     <DropdownMenu.Root>
@@ -307,9 +307,10 @@
 {#snippet cell(id: string, qso: Qso)}
     {@const f = qso.fields}
     {#if id === 'time'}
-        <td class="px-3 font-mono"
-            ><span class="text-muted">{isoDate(f.QSO_DATE)}</span> {hhmm(f.TIME_ON)}</td
-        >
+        <td class="px-3 font-mono">
+            <span class="text-muted">{isoDate(f.QSO_DATE)}</span>
+            {hhmm(f.TIME_ON)}
+        </td>
     {:else if id === 'call'}
         <td class="px-3 font-mono text-base font-semibold">{f.CALL}</td>
     {:else if id === 'qsl'}
@@ -334,17 +335,15 @@
     {:else if id === 'contest'}
         <td class="px-3 font-mono">{f.CONTEST_ID ?? ''}</td>
     {:else if id === 'number'}
-        <td class="px-3 font-mono text-muted"
-            >{f.STX_STRING || f.SRX_STRING
-                ? `${f.STX_STRING || '—'} / ${f.SRX_STRING || '—'}`
-                : ''}</td
-        >
+        <td class="px-3 font-mono text-muted">
+            {f.STX_STRING || f.SRX_STRING ? `${f.STX_STRING || '—'} / ${f.SRX_STRING || '—'}` : ''}
+        </td>
     {:else if id === 'station'}
         <td class="px-3 text-muted">{stationOf(qso)}</td>
     {:else if id === 'instrument'}
-        <td class="px-3 text-muted"
-            >{logbook.instrumentName(qso.instrument_id) ?? f.MY_RIG ?? ''}</td
-        >
+        <td class="px-3 text-muted">
+            {logbook.instrumentName(qso.instrument_id) ?? f.MY_RIG ?? ''}
+        </td>
     {:else if id === 'park'}
         <td class="px-3 font-mono text-info">{parks(f).join(', ')}</td>
     {:else}
@@ -380,9 +379,9 @@
             {#snippet actions()}
                 <ColumnsPanel {columns} onchange={changeColumns} />
                 <Button href={`/logbooks/${logbookId}/import-export`}>{m.log_export_adif()}</Button>
-                <Button variant="primary" href={`/logbooks/${logbookId}/entry`}
-                    >{m.log_new_qso()}</Button
-                >
+                <Button variant="primary" href={`/logbooks/${logbookId}/entry`}>
+                    {m.log_new_qso()}
+                </Button>
             {/snippet}
             {#snippet toolbar()}
                 <QueryBar
@@ -527,13 +526,13 @@
                 >
                     <span class="pl-1 font-semibold">{m.log_checked_count({ count: n })}</span>
                     {#if total !== undefined && n < total}
-                        <button type="button" class="h-8 px-2 text-info" onclick={checkAllMatching}
-                            >{m.log_check_all_matching({ count: total })}</button
-                        >
+                        <button type="button" class="h-8 px-2 text-info" onclick={checkAllMatching}>
+                            {m.log_check_all_matching({ count: total })}
+                        </button>
                     {/if}
-                    <button type="button" class="h-8 px-2 text-info" onclick={clearChecked}
-                        >{m.common_clear()}</button
-                    >
+                    <button type="button" class="h-8 px-2 text-info" onclick={clearChecked}>
+                        {m.common_clear()}
+                    </button>
                     <span aria-hidden="true" class="mx-1 h-5 w-px bg-border"></span>
                     <Button
                         size="sm"
@@ -543,8 +542,10 @@
                                 targetsOfChecked(),
                                 { fields: { QSL_SENT: 'R', QSLSDATE: '' } },
                                 (count) => m.log_marked_requested({ count })
-                            )}>{m.log_mark_requested()}</Button
+                            )}
                     >
+                        {m.log_mark_requested()}
+                    </Button>
                     <Button
                         size="sm"
                         disabled={busy}
@@ -553,20 +554,26 @@
                                 targetsOfChecked(),
                                 { fields: { QSL_RCVD: 'Y', QSLRDATE: adifDate(today) } },
                                 (count) => m.log_marked_received({ count })
-                            )}>{m.log_mark_received()}</Button
+                            )}
                     >
+                        {m.log_mark_received()}
+                    </Button>
                     <Button
                         size="sm"
                         variant="toggle"
                         pressed={showBulk}
-                        onclick={() => (bulkOpen = !bulkOpen)}>{m.log_edit_fields()}</Button
+                        onclick={() => (bulkOpen = !bulkOpen)}
                     >
+                        {m.log_edit_fields()}
+                    </Button>
                     <Button
                         size="sm"
                         variant="danger"
                         disabled={busy}
-                        onclick={() => (confirmDelete = true)}>{m.common_delete()}</Button
+                        onclick={() => (confirmDelete = true)}
                     >
+                        {m.common_delete()}
+                    </Button>
                 </div>
             {/if}
 
@@ -630,11 +637,12 @@
                     <span class="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span
                             class="font-mono text-md font-semibold tracking-wide compact:text-base"
-                            >{f.CALL}</span
                         >
-                        <span class="truncate text-2xs text-muted"
-                            >{[f.NAME, f.QTH, f.COMMENT].filter((s) => s).join(' · ')}</span
-                        >
+                            {f.CALL}
+                        </span>
+                        <span class="truncate text-2xs text-muted">
+                            {[f.NAME, f.QTH, f.COMMENT].filter((s) => s).join(' · ')}
+                        </span>
                     </span>
                     <span class="flex flex-col items-end gap-1">
                         <span class="font-mono text-sm">{f.BAND} {f.MODE}</span>

@@ -8,9 +8,9 @@
 </script>
 
 <div class="flex items-center gap-2 md:gap-3">
-    <label for="station" class="shrink-0 text-2xs text-muted max-md:sr-only"
-        >{m.field_station()}</label
-    >
+    <label for="station" class="shrink-0 text-2xs text-muted max-md:sr-only">
+        {m.field_station()}
+    </label>
     <StationSelect
         id="station"
         class="max-w-full min-w-0 bg-bg max-md:flex-[3_1_0]"
@@ -18,9 +18,9 @@
         stations={session.logbook.activeStations}
         onchange={(id) => (session.settings.stationId = id)}
     />
-    <label for="instrument" class="shrink-0 text-2xs text-muted max-md:sr-only"
-        >{m.field_instrument()}</label
-    >
+    <label for="instrument" class="shrink-0 text-2xs text-muted max-md:sr-only">
+        {m.field_instrument()}
+    </label>
     <InstrumentSelect
         id="instrument"
         class="max-w-full min-w-0 bg-bg max-md:flex-[2_1_0]"

@@ -50,16 +50,18 @@
     <Notice tone="error">{matches.error}</Notice>
 {/if}
 <div class="flex flex-wrap items-center gap-3">
-    <span class="text-sm"
-        ><Slotted text={matchText}
-            ><strong class="font-mono text-base">{matches.total ?? '…'}</strong></Slotted
-        ></span
-    >
+    <span class="text-sm">
+        <Slotted text={matchText}>
+            <strong class="font-mono text-base">{matches.total ?? '…'}</strong>
+        </Slotted>
+    </span>
     <div class="flex-1"></div>
     <Button
         variant="primary"
         size="lg"
         disabled={busy || blocked || matches.error !== undefined || matches.total === 0}
-        onclick={onexport}>{busy ? busyLabel : label}</Button
+        onclick={onexport}
     >
+        {busy ? busyLabel : label}
+    </Button>
 </div>

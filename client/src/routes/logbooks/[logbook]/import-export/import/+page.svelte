@@ -148,17 +148,17 @@
         {@const report = importer.report}
         {@const applied = importer.applied}
         <div class="flex items-center gap-2">
-            <span class="text-2xs text-muted"
-                >{applied
+            <span class="text-2xs text-muted">
+                {applied
                     ? isMerge(report)
                         ? m.transfer_qsl_merged()
                         : m.transfer_imported_label()
-                    : m.transfer_preview_note()} · {readingNote(report)}</span
-            >
+                    : m.transfer_preview_note()} · {readingNote(report)}
+            </span>
             <div class="flex-1"></div>
-            <Button size="sm" disabled={importer.previewing} onclick={preview}
-                >{importer.previewing ? m.transfer_reading() : m.transfer_preview_again()}</Button
-            >
+            <Button size="sm" disabled={importer.previewing} onclick={preview}>
+                {importer.previewing ? m.transfer_reading() : m.transfer_preview_again()}
+            </Button>
         </div>
         {#if isMerge(report)}
             <MergeReportPanel

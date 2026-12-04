@@ -44,8 +44,10 @@
         <button
             type="button"
             class="h-8 rounded-md border border-border bg-surface-2 px-3.5"
-            onclick={() => session.load()}>{m.common_try_again()}</button
+            onclick={() => session.load()}
         >
+            {m.common_try_again()}
+        </button>
     </main>
 {:else}
     <main class="flex min-h-dvh items-center justify-center text-muted">{m.common_loading()}</main>

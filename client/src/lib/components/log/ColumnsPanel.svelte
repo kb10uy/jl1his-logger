@@ -69,8 +69,10 @@
                     type="button"
                     class="h-7 px-1 text-info disabled:text-muted"
                     disabled={isDefault}
-                    onclick={() => onchange([...DEFAULT_COLUMNS])}>{m.log_reset()}</button
+                    onclick={() => onchange([...DEFAULT_COLUMNS])}
                 >
+                    {m.log_reset()}
+                </button>
             </div>
 
             <ol aria-label={m.log_columns_shown()} class="flex flex-col">
@@ -111,30 +113,37 @@
                             class={[
                                 'min-w-0 flex-1 truncate',
                                 id.startsWith('adif.') && 'font-mono text-2xs'
-                            ]}>{column(id)?.label ?? id}</span
+                            ]}
                         >
+                            {column(id)?.label ?? id}
+                        </span>
                         <button
                             type="button"
                             aria-label={m.log_column_move_left({ name: column(id)?.label ?? id })}
                             class={iconButton}
                             disabled={i === 0}
                             onclick={() => move(i, i - 1)}
-                            ><Icon name="chevron" size={14} class="rotate-180" /></button
                         >
+                            <Icon name="chevron" size={14} class="rotate-180" />
+                        </button>
                         <button
                             type="button"
                             aria-label={m.log_column_move_right({ name: column(id)?.label ?? id })}
                             class={iconButton}
                             disabled={i === columns.length - 1}
-                            onclick={() => move(i, i + 1)}><Icon name="chevron" size={14} /></button
+                            onclick={() => move(i, i + 1)}
                         >
+                            <Icon name="chevron" size={14} />
+                        </button>
                         <button
                             type="button"
                             aria-label={m.log_column_hide({ name: column(id)?.label ?? id })}
                             class={iconButton}
                             disabled={columns.length === 1}
-                            onclick={() => hide(i)}><Icon name="close" size={14} /></button
+                            onclick={() => hide(i)}
                         >
+                            <Icon name="close" size={14} />
+                        </button>
                     </li>
                 {/each}
             </ol>
@@ -145,8 +154,10 @@
                         <button
                             type="button"
                             class="h-7 rounded-md border border-dashed border-border px-2 text-muted hover:text-text"
-                            onclick={() => show(c.id)}>+ {c.label}</button
+                            onclick={() => show(c.id)}
                         >
+                            + {c.label}
+                        </button>
                     {/each}
                 </div>
             {/if}
@@ -175,8 +186,9 @@
                     <button
                         type="submit"
                         class="h-8 rounded-md border border-border bg-surface-2 px-3 font-medium"
-                        >{m.common_add()}</button
                     >
+                        {m.common_add()}
+                    </button>
                 </div>
                 {#if problem}
                     <p role="alert" class="text-2xs text-error-text">{problem}</p>

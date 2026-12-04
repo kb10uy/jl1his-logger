@@ -243,25 +243,26 @@
             </SettingsField>
             <SettingsField label={m.admin_users_state()}>
                 <div class="flex flex-wrap items-center gap-3 md:min-h-10">
-                    <span class={['min-w-0 flex-1', user.disabled_at !== null && 'text-muted']}
-                        >{user.disabled_at === null
+                    <span class={['min-w-0 flex-1', user.disabled_at !== null && 'text-muted']}>
+                        {user.disabled_at === null
                             ? user.passkeys === 0
                                 ? m.admin_users_waiting()
                                 : m.admin_users_active()
-                            : m.admin_users_disabled_since({ date: day(user.disabled_at) })}</span
-                    >
+                            : m.admin_users_disabled_since({ date: day(user.disabled_at) })}
+                    </span>
                     {#if user.disabled_at === null}
                         <Button
                             size="sm"
                             variant="danger"
                             disabled={busy}
                             onclick={() => ask({ kind: 'disable' })}
-                            >{m.admin_users_disable()}</Button
                         >
+                            {m.admin_users_disable()}
+                        </Button>
                     {:else}
-                        <Button size="sm" disabled={busy} onclick={enable}
-                            >{m.admin_users_enable()}</Button
-                        >
+                        <Button size="sm" disabled={busy} onclick={enable}>
+                            {m.admin_users_enable()}
+                        </Button>
                     {/if}
                 </div>
             </SettingsField>
@@ -272,13 +273,13 @@
         <p class="text-sm text-muted">{m.admin_users_registration_hint()}</p>
         <div class="flex flex-wrap items-center justify-end gap-3">
             {#if user.disabled_at !== null}
-                <span class="mr-auto text-2xs text-muted"
-                    >{m.admin_users_registration_disabled()}</span
-                >
+                <span class="mr-auto text-2xs text-muted">
+                    {m.admin_users_registration_disabled()}
+                </span>
             {/if}
-            <Button variant="primary" disabled={busy || user.disabled_at !== null} onclick={issue}
-                >{m.admin_users_issue()}</Button
-            >
+            <Button variant="primary" disabled={busy || user.disabled_at !== null} onclick={issue}>
+                {m.admin_users_issue()}
+            </Button>
         </div>
         {#if link}
             <RegistrationLink callsign={user.callsign} url={link} />
@@ -291,18 +292,20 @@
                 class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-surface-2 px-3 py-2 last:border-b-0"
             >
                 <span class="min-w-0 flex-1 truncate font-medium">{passkey.name}</span>
-                <span class="text-2xs text-muted"
-                    >{m.settings_account_passkey_dates({
+                <span class="text-2xs text-muted">
+                    {m.settings_account_passkey_dates({
                         created: day(passkey.created_at),
                         used: day(passkey.last_used_at)
-                    })}</span
-                >
+                    })}
+                </span>
                 <Button
                     size="sm"
                     variant="danger"
                     disabled={busy}
-                    onclick={() => ask({ kind: 'passkey', passkey })}>{m.common_remove()}</Button
+                    onclick={() => ask({ kind: 'passkey', passkey })}
                 >
+                    {m.common_remove()}
+                </Button>
             </div>
         {:else}
             <p class="px-3 py-3 text-muted">
@@ -317,23 +320,24 @@
                 class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-surface-2 px-3 py-2 last:border-b-0"
             >
                 <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span class="truncate text-sm"
-                        >{live.user_agent ?? m.admin_users_session_unknown()}</span
-                    >
-                    <span class="text-2xs text-muted"
-                        >{m.admin_users_session_dates({
+                    <span class="truncate text-sm">
+                        {live.user_agent ?? m.admin_users_session_unknown()}
+                    </span>
+                    <span class="text-2xs text-muted">
+                        {m.admin_users_session_dates({
                             created: day(live.created_at),
                             used: day(live.last_used_at)
-                        })}{live.current ? ` · ${m.admin_users_session_current()}` : ''}</span
-                    >
+                        })}{live.current ? ` · ${m.admin_users_session_current()}` : ''}
+                    </span>
                 </div>
                 <Button
                     size="sm"
                     variant="danger"
                     disabled={busy || live.current}
                     onclick={() => ask({ kind: 'session', session: live })}
-                    >{m.admin_users_revoke()}</Button
                 >
+                    {m.admin_users_revoke()}
+                </Button>
             </div>
         {:else}
             <p class="px-3 py-3 text-muted">
@@ -346,18 +350,18 @@
         <table class="w-full border-collapse text-sm">
             <thead>
                 <tr class="text-left text-2xs text-muted">
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.settings_tokens_name()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.admin_users_token_logbooks()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.admin_users_token_last_used()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5"
-                        ><span class="sr-only">{m.admin_users_actions()}</span></th
-                    >
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.settings_tokens_name()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.admin_users_token_logbooks()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.admin_users_token_last_used()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5">
+                        <span class="sr-only">{m.admin_users_actions()}</span>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -372,17 +376,16 @@
                                 variant="danger"
                                 disabled={busy}
                                 onclick={() => ask({ kind: 'token', token })}
-                                >{m.admin_users_revoke()}</Button
                             >
+                                {m.admin_users_revoke()}
+                            </Button>
                         </td>
                     </tr>
                 {:else}
                     <tr>
-                        <td colspan="4" class="px-3 py-4 text-muted"
-                            >{tokens === undefined
-                                ? m.common_loading()
-                                : m.admin_users_no_tokens()}</td
-                        >
+                        <td colspan="4" class="px-3 py-4 text-muted">
+                            {tokens === undefined ? m.common_loading() : m.admin_users_no_tokens()}
+                        </td>
                     </tr>
                 {/each}
             </tbody>
@@ -393,18 +396,18 @@
         <table class="w-full border-collapse text-sm">
             <thead>
                 <tr class="text-left text-2xs text-muted">
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.settings_oauth_client()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.admin_users_token_logbooks()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                        >{m.admin_users_token_last_used()}</th
-                    >
-                    <th scope="col" class="border-b border-border px-3 py-1.5"
-                        ><span class="sr-only">{m.admin_users_actions()}</span></th
-                    >
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.settings_oauth_client()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.admin_users_token_logbooks()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                        {m.admin_users_token_last_used()}
+                    </th>
+                    <th scope="col" class="border-b border-border px-3 py-1.5">
+                        <span class="sr-only">{m.admin_users_actions()}</span>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -412,9 +415,9 @@
                     <tr class="border-b border-surface-2 last:border-b-0">
                         <td class="px-3 py-1.5">
                             <span class="block">{grant.client_name}</span>
-                            <span class="block font-mono text-2xs text-muted"
-                                >{grant.redirect_host}</span
-                            >
+                            <span class="block font-mono text-2xs text-muted">
+                                {grant.redirect_host}
+                            </span>
                         </td>
                         <td class="px-3 py-1.5">{logbookNames(grant.logbook_ids)}</td>
                         <td class="px-3 py-1.5 font-mono text-muted">{day(grant.last_used_at)}</td>
@@ -424,17 +427,16 @@
                                 variant="danger"
                                 disabled={busy}
                                 onclick={() => ask({ kind: 'grant', grant })}
-                                >{m.common_remove()}</Button
                             >
+                                {m.common_remove()}
+                            </Button>
                         </td>
                     </tr>
                 {:else}
                     <tr>
-                        <td colspan="4" class="px-3 py-4 text-muted"
-                            >{grants === undefined
-                                ? m.common_loading()
-                                : m.admin_users_no_oauth()}</td
-                        >
+                        <td colspan="4" class="px-3 py-4 text-muted">
+                            {grants === undefined ? m.common_loading() : m.admin_users_no_oauth()}
+                        </td>
                     </tr>
                 {/each}
             </tbody>

@@ -115,9 +115,9 @@
         </SettingsField>
     </div>
     <div class="flex flex-wrap items-center justify-end gap-3">
-        <Button type="submit" variant="primary" disabled={!ready || creating}
-            >{creating ? m.admin_logbooks_creating() : m.admin_logbooks_create()}</Button
-        >
+        <Button type="submit" variant="primary" disabled={!ready || creating}>
+            {creating ? m.admin_logbooks_creating() : m.admin_logbooks_create()}
+        </Button>
     </div>
 </SettingsSection>
 
@@ -125,18 +125,18 @@
     <table class="w-full border-collapse text-sm">
         <thead>
             <tr class="text-left text-2xs text-muted">
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_logbooks_name()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_logbooks_owners()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
-                    >{m.admin_logbooks_qsos()}</th
-                >
-                <th scope="col" class="border-b border-border px-3 py-1.5"
-                    ><span class="sr-only">{m.admin_logbooks_actions()}</span></th
-                >
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_logbooks_name()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_logbooks_owners()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5 font-medium">
+                    {m.admin_logbooks_qsos()}
+                </th>
+                <th scope="col" class="border-b border-border px-3 py-1.5">
+                    <span class="sr-only">{m.admin_logbooks_actions()}</span>
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -148,10 +148,11 @@
                             'px-3 py-1.5 font-mono',
                             logbook.owners.length === 0 && 'text-muted'
                         ]}
-                        >{logbook.owners.length === 0
-                            ? m.admin_logbooks_no_owner()
-                            : logbook.owners.join(', ')}</td
                     >
+                        {logbook.owners.length === 0
+                            ? m.admin_logbooks_no_owner()
+                            : logbook.owners.join(', ')}
+                    </td>
                     <td class="px-3 py-1.5 font-mono tabular">{formatNumber(logbook.last_seq)}</td>
                     <td class="px-3 py-1 text-right">
                         <Button
@@ -160,15 +161,17 @@
                             onclick={() => {
                                 removing = logbook;
                                 confirming = true;
-                            }}>{m.admin_logbooks_delete()}</Button
+                            }}
                         >
+                            {m.admin_logbooks_delete()}
+                        </Button>
                     </td>
                 </tr>
             {:else}
                 <tr>
-                    <td colspan="4" class="px-3 py-4 text-muted"
-                        >{logbooks === undefined ? m.common_loading() : m.admin_logbooks_none()}</td
-                    >
+                    <td colspan="4" class="px-3 py-4 text-muted">
+                        {logbooks === undefined ? m.common_loading() : m.admin_logbooks_none()}
+                    </td>
                 </tr>
             {/each}
         </tbody>
@@ -207,9 +210,9 @@
         </SettingsField>
     </div>
     <div class="flex flex-wrap items-center justify-end gap-3">
-        <Button type="submit" disabled={!rescueReady || rescuing}
-            >{rescuing ? m.admin_logbooks_rescue_adding() : m.admin_logbooks_rescue_add()}</Button
-        >
+        <Button type="submit" disabled={!rescueReady || rescuing}>
+            {rescuing ? m.admin_logbooks_rescue_adding() : m.admin_logbooks_rescue_add()}
+        </Button>
     </div>
 </SettingsSection>
 

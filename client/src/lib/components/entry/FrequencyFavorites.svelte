@@ -109,10 +109,10 @@
                     onclick={save}
                 >
                     <Icon name="plus" size={14} />
-                    <span
-                        >{m.favorites_save()}
-                        <span class="font-mono text-text">{favoriteLabel(tuning)}</span></span
-                    >
+                    <span>
+                        {m.favorites_save()}
+                        <span class="font-mono text-text">{favoriteLabel(tuning)}</span>
+                    </span>
                 </button>
             {/if}
             {#each favoriteFrequencies.items as favorite (favorite.id)}
@@ -129,8 +129,9 @@
                         class="grid h-11 min-w-0 flex-1 grid-cols-[40px_76px_minmax(0,1fr)] items-center gap-2 bg-none px-2.5 text-left font-mono text-base md:h-8 md:grid-cols-[36px_68px_minmax(0,1fr)] md:text-sm"
                         onclick={() => select(favorite)}
                     >
-                        <span class="text-2xs font-normal text-muted">{favoriteBand(favorite)}</span
-                        >
+                        <span class="text-2xs font-normal text-muted">
+                            {favoriteBand(favorite)}
+                        </span>
                         <span class="text-right">{freqLabel(favorite.freq)}</span>
                         <span>{favorite.submode || favorite.mode}</span>
                     </button>
@@ -139,22 +140,26 @@
                         aria-label={m.favorites_remove({ favorite: favoriteLabel(favorite) })}
                         title={m.favorites_remove({ favorite: favoriteLabel(favorite) })}
                         class="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-none text-muted hover:text-text md:size-8"
-                        onclick={() => remove(favorite)}><Icon name="close" size={14} /></button
+                        onclick={() => remove(favorite)}
                     >
+                        <Icon name="close" size={14} />
+                    </button>
                 </div>
             {/each}
             {#if removed}
                 {@const gone = removed}
                 <div role="status" class="flex h-9 items-center gap-2 px-2.5 text-2xs text-muted">
-                    <span class="flex-1"
-                        >{m.favorites_removed()}
-                        <span class="font-mono text-text">{favoriteLabel(gone)}</span></span
-                    >
+                    <span class="flex-1">
+                        {m.favorites_removed()}
+                        <span class="font-mono text-text">{favoriteLabel(gone)}</span>
+                    </span>
                     <button
                         type="button"
                         class="h-7 rounded-md bg-none px-2 font-semibold text-info hover:bg-surface-2"
-                        onclick={() => undo(gone)}>{m.common_undo()}</button
+                        onclick={() => undo(gone)}
                     >
+                        {m.common_undo()}
+                    </button>
                 </div>
             {/if}
             {#if favoriteFrequencies.failed}

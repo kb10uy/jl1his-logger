@@ -32,11 +32,11 @@
     }}
 >
     {#if !known}
-        <option value={key}
-            >{m.common_as_recorded({
+        <option value={key}>
+            {m.common_as_recorded({
                 value: [mode, submode].filter((s) => s).join(' ') || m.mode_choose()
-            })}</option
-        >
+            })}
+        </option>
     {/if}
     {#each MODE_ENTRIES as entry, i (i)}
         {#if 'group' in entry}

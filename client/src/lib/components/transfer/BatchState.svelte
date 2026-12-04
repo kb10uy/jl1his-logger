@@ -31,28 +31,34 @@
 {:else if state === 'applied' && batch.applied_at}
     <span class="text-ok">{m.transfer_batch_applied_at({ at: when(batch.applied_at) })}</span>
 {:else if state === 'dismissed' && batch.dismissed_at}
-    <span class="text-muted">{m.transfer_batch_dismissed_at({ at: when(batch.dismissed_at) })}</span
-    >
+    <span class="text-muted">
+        {m.transfer_batch_dismissed_at({ at: when(batch.dismissed_at) })}
+    </span>
     <button
         type="button"
         disabled={busy}
         class="ml-2 text-sm text-accent underline disabled:opacity-60"
-        onclick={() => onrestore(batch)}>{m.transfer_batch_restore()}</button
+        onclick={() => onrestore(batch)}
     >
+        {m.transfer_batch_restore()}
+    </button>
 {:else}
     <button
         type="button"
         disabled={busy}
         class="h-7 rounded-md border border-accent px-3 text-sm font-semibold text-accent disabled:opacity-60"
         onclick={() => onapply(batch)}
-        >{working === batch.id
-            ? m.transfer_batch_marking()
-            : m.transfer_batch_mark_sent({ count: batch.qso_count })}</button
     >
+        {working === batch.id
+            ? m.transfer_batch_marking()
+            : m.transfer_batch_mark_sent({ count: batch.qso_count })}
+    </button>
     <button
         type="button"
         disabled={busy}
         class="ml-1 h-7 rounded-md border border-border px-3 text-sm text-muted disabled:opacity-60"
-        onclick={() => ondismiss(batch)}>{m.transfer_batch_dismiss()}</button
+        onclick={() => ondismiss(batch)}
     >
+        {m.transfer_batch_dismiss()}
+    </button>
 {/if}

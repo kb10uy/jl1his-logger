@@ -22,11 +22,9 @@
 
 {#snippet options(items: Instrument[])}
     {#each items as instrument (instrument.id)}
-        <option value={instrument.id}
-            >{instrument.name}{instrument.tx_pwr === null
-                ? ''
-                : ` · ${instrument.tx_pwr} W`}</option
-        >
+        <option value={instrument.id}>
+            {instrument.name}{instrument.tx_pwr === null ? '' : ` · ${instrument.tx_pwr} W`}
+        </option>
     {/each}
 {/snippet}
 

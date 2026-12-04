@@ -102,28 +102,28 @@
                 onchange={resetPreview}
             />
         </div>
-        <Button size="lg" disabled={changed} onclick={previewRewrite}>{m.stations_preview()}</Button
-        >
+        <Button size="lg" disabled={changed} onclick={previewRewrite}>
+            {m.stations_preview()}
+        </Button>
         {#if preview !== undefined}
-            <span class="text-sm"
-                ><Slotted text={m.stations_would_change({ count: preview, n: SLOT })}
-                    ><strong class="font-mono text-base">{formatNumber(preview)}</strong></Slotted
-                ></span
-            >
+            <span class="text-sm">
+                <Slotted text={m.stations_would_change({ count: preview, n: SLOT })}>
+                    <strong class="font-mono text-base">{formatNumber(preview)}</strong>
+                </Slotted>
+            </span>
             <Button
                 size="lg"
                 variant="danger"
                 disabled={preview === 0 || rewriting}
                 onclick={() => (confirmRewrite = true)}
-                >{rewriting
-                    ? m.stations_rewriting()
-                    : m.stations_rewrite_count({ count: preview })}</Button
             >
+                {rewriting ? m.stations_rewriting() : m.stations_rewrite_count({ count: preview })}
+            </Button>
         {/if}
         {#if rewritten !== undefined}
-            <span role="status" class="text-sm text-ok"
-                >{m.stations_rewrote({ count: rewritten })}</span
-            >
+            <span role="status" class="text-sm text-ok">
+                {m.stations_rewrote({ count: rewritten })}
+            </span>
         {/if}
     </div>
     {#if changed}
