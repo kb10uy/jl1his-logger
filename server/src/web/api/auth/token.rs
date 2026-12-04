@@ -108,7 +108,10 @@ mod tests {
     use serde_json::{Value, json};
 
     use super::*;
-    use crate::web::testing::{Auth, Harness};
+    use crate::{
+        store::{OAUTH_TOKEN_PREFIX, hash_token, random_token},
+        web::testing::{Auth, Harness},
+    };
 
     async fn issue(h: &Harness, session: &str, request: Value) -> Value {
         let (status, issued) = h
@@ -139,6 +142,26 @@ mod tests {
         assert!(list[0]["last_used_at"].is_string());
         assert!(list[0].get("plaintext").is_none());
         assert_eq!(list.as_array().unwrap().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn refuses_an_oauth_token_without_looking_it_up() {
+        let h = Harness::new().await;
+        let operator = h.session(&h.world.operator).await;
+        let logbook_id = h.world.logbook.id.as_str();
+        let issued = issue(&h, &operator, json!({ "name": "hislog", "logbook_ids": [logbook_id] })).await;
+        let oauth = format!("{OAUTH_TOKEN_PREFIX}{}", random_token());
+        sqlx::query("UPDATE api_tokens SET token_hash = ? WHERE id = ?")
+            .bind(hash_token(&oauth))
+            .bind(issued["token"]["id"].as_str().unwrap())
+            .execute(&h.world.db)
+            .await
+            .unwrap();
+
+        for path in [h.path(""), "/api/me".into()] {
+            let (status, _) = h.send("GET", &path, Auth::Bearer(&oauth), None).await;
+            assert_eq!(status, StatusCode::UNAUTHORIZED, "{path}");
+        }
     }
 
     #[tokio::test]

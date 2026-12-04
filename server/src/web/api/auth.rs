@@ -18,7 +18,7 @@ use webauthn_rs::prelude::{DiscoverableAuthentication, PasskeyRegistration};
 
 use crate::{
     store::{
-        StoreError, WriteTx,
+        OAUTH_TOKEN_PREFIX, StoreError, WriteTx,
         access::{self, AdminAccess, Principal, UserAccess},
         account::{
             session::{self as sessions, SESSION_TTL},
@@ -142,7 +142,10 @@ impl FromRequestParts<Arc<AppState>> for Caller {
                 session_hash: Some(hash_token(&token)),
             });
         };
-        let plaintext = bearer(authorization).ok_or(StoreError::Unauthenticated)?;
+        let plaintext = bearer(authorization)
+            .map(str::trim)
+            .filter(|plaintext| !plaintext.starts_with(OAUTH_TOKEN_PREFIX))
+            .ok_or(StoreError::Unauthenticated)?;
         let (principal, token) = tokens::authenticate(&state.db, plaintext).await?;
         Ok(Caller {
             principal,

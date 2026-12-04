@@ -356,6 +356,6 @@ Dashboards, maps, DX cluster, QRZ / HamQTH integration, CAT on the server (the d
 
 ## Remaining Work
 
-- Remote MCP and OAuth, as decided above, are not implemented yet, and neither is the `HISLpat_` prefix of API tokens.
+- Remote MCP and OAuth, as decided above, are not implemented yet; only the prefixes of API tokens and the native API's refusal of `HISLoat_` are.
 
 - The desktop client does not join multicast groups, so WSJT-X shared with JTAlert or GridTracker through one has to send to it directly; and it does not read N1MM Logger+ broadcasts or WSJT-X's `Status`.

@@ -182,7 +182,10 @@ manage tokens.
 | `POST /api/tokens` | `{name, logbook_ids}` | `201 {token, plaintext}` |
 | `DELETE /api/tokens/{id}` | | `204`; the token's user or an admin |
 
-The plaintext is shown only in the response that issues it. Every Logbook in
+The plaintext is shown only in the response that issues it. It is `HISLpat_`
+followed by 64 hexadecimal digits; tokens issued before the prefix was added
+have none and keep working. A bearer token starting with `HISLoat_` is an OAuth access
+token, which the native API refuses with `401`. Every Logbook in
 `logbook_ids` needs a Membership of the user, or it is `404`. Another user's
 token is `404` for anyone but an admin.
 

@@ -117,6 +117,9 @@ impl DerefMut for WriteTx {
     }
 }
 
+pub(crate) const API_TOKEN_PREFIX: &str = "HISLpat_";
+pub(crate) const OAUTH_TOKEN_PREFIX: &str = "HISLoat_";
+
 pub(crate) fn random_token() -> String {
     let mut bytes = [0u8; 32];
     rand::fill(&mut bytes);
