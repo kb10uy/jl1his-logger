@@ -70,5 +70,9 @@
     "error_query_bad_date": "\"{value}\" is not a date or a date range.",
     "error_query_bad_number": "\"{value}\" is not a number or a range of numbers.",
     "error_reference_invalid": "The file was refused: {reason}",
-    "error_favorite_frequency_invalid": "A favorite needs a frequency in MHz and a known mode."
+    "error_favorite_frequency_invalid": "A favorite needs a frequency in MHz and a known mode.",
+    "error_not_found_oauth_grant": "The OAuth client is no longer authorized.",
+    "error_oauth_client_unknown": "This client is not registered here. Add the server to the client again.",
+    "error_oauth_redirect_uri": "The client asked to return to an address it did not register.",
+    "error_oauth_needs_logbook": "Choose a Logbook."
 }

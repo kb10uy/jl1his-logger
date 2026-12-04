@@ -6,7 +6,7 @@ use time::{Duration, OffsetDateTime};
 use crate::{
     db::Db,
     store::{
-        Fault, StoreError, WriteTx,
+        API_TOKEN_PREFIX, Fault, StoreError, WriteTx,
         access::{self, Principal, UserAccess},
         hash_token, name as store_name, new_id, now, random_token, timestamp,
     },
@@ -71,7 +71,7 @@ pub async fn issue(tx: &mut WriteTx, user: &UserAccess, input: &TokenInput) -> R
         access::logbook(tx, &principal, logbook_id).await?;
     }
 
-    let plaintext = random_token();
+    let plaintext = format!("{API_TOKEN_PREFIX}{}", random_token());
     let id = new_id();
     sqlx::query("INSERT INTO api_tokens (id, user_id, name, token_hash, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(&id)
@@ -196,7 +196,9 @@ mod tests {
         let issued = issue_one(&world, &input(&[&world.logbook.id])).await;
         assert_eq!(issued.token.name, "hislog");
         assert_eq!(issued.token.logbook_ids, std::slice::from_ref(&world.logbook.id));
-        assert_eq!(issued.plaintext.len(), 64);
+        let random = issued.plaintext.strip_prefix(API_TOKEN_PREFIX).unwrap();
+        assert_eq!(random.len(), 64);
+        assert!(random.bytes().all(|b| b.is_ascii_hexdigit()));
 
         let stored: Vec<u8> = sqlx::query_scalar("SELECT token_hash FROM api_tokens WHERE id = ?")
             .bind(&issued.token.id)
@@ -210,6 +212,26 @@ mod tests {
         let mut conn = world.db.acquire().await.unwrap();
         let access = access::logbook(&mut conn, &principal, &world.logbook.id).await.unwrap();
         assert_eq!(access.user_id(), world.operator.id);
+    }
+
+    #[tokio::test]
+    async fn authenticates_a_token_issued_without_a_prefix() {
+        let world = World::new().await;
+        let issued = issue_one(&world, &input(&[&world.logbook.id])).await;
+        let unprefixed = random_token();
+        sqlx::query("UPDATE api_tokens SET token_hash = ? WHERE id = ?")
+            .bind(hash_token(&unprefixed))
+            .bind(&issued.token.id)
+            .execute(&world.db)
+            .await
+            .unwrap();
+
+        let (_, token) = authenticate(&world.db, &unprefixed).await.unwrap();
+        assert_eq!(token.id, issued.token.id);
+        assert!(matches!(
+            authenticate(&world.db, &format!("{API_TOKEN_PREFIX}{unprefixed}")).await,
+            Err(StoreError::Unauthenticated)
+        ));
     }
 
     #[tokio::test]

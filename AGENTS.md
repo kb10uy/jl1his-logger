@@ -11,7 +11,7 @@ permissions and ADIF handling, and this file only summarizes it. `README.md` is 
 The repository contains:
 
 - `server/`: Rust (edition 2024) + axum + sqlx (SQLite). The native API, the
-  SSE stream, ADIF import and export, passkey sign-in (webauthn-rs), and the
+  SSE stream, the remote MCP endpoint, ADIF import and export, passkey sign-in (webauthn-rs), and the
   CLI (`migrate`, `setup`, `backup`, `restore`). Serves `client/build` on one
   origin.
 - `client/`: SvelteKit + Svelte 5 (runes) + TypeScript, built with
@@ -28,7 +28,8 @@ The repository contains:
   its README).
 - `docs/`: `guide/` for running and talking to the application:
   `operations.md` (building, configuration, the CLI, backups, the container),
-  `api.md` (the native API), `query.md` (the search query syntax) and
+  `api.md` (the native API), `query.md` (the search query syntax),
+  `mcp.md` (the remote MCP endpoint) and
   `protocol.md` (what the desktop client takes over UDP); `development/` for working on it:
   `decisions.md` (the design record) and `schema.md` (the database).
 - `fixtures/`: expected files shared by the `server/` and `client/` tests,
@@ -91,6 +92,15 @@ shared crate.
   The terms are listed in `docs/guide/query.md`. The syntax
   is one implementation, the `query/` crate: the server turns its terms into
   SQL, and the client runs it as WASM for the chips and to re-test SSE rows.
+- **`/mcp` is a remote MCP server** (Streamable HTTP through `rmcp`,
+  stateless) whose tools read and edit QSOs. A tool is a request to the
+  native API made inside the server, so it behaves as its endpoint does;
+  add a tool by mapping it onto an endpoint in `server/src/web/mcp.rs`,
+  never by repeating a handler. It takes an API token, or the access token
+  of the server's own OAuth 2.1 (dynamic client registration, authorization
+  code with PKCE, no expiry and no refresh token), whose grants are kept
+  apart from API tokens and open `/mcp` only. Tokens carry a prefix:
+  `HISLpat_`, `HISLoat_`, `HISLoac_`.
 - **SSE, not WebSocket.** Event `id` is `updated_seq`; reconnection uses
   `Last-Event-ID`, and a client that keeps a copy passes its stored cursor as
   `?after=`. The stream carries the whole Logbook unfiltered; clients

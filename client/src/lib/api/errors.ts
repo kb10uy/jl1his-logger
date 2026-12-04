@@ -8,6 +8,8 @@ const NOT_FOUND: Readonly<Record<string, () => string>> = {
     user: m.error_not_found_user,
     passkey: m.error_not_found_passkey,
     'API token': m.error_not_found_token,
+    'OAuth grant': m.error_not_found_oauth_grant,
+    'OAuth client': m.error_oauth_client_unknown,
     'export batch': m.error_not_found_batch,
     Membership: m.error_not_found_membership
 };
@@ -20,6 +22,12 @@ export function errorText(body: Record<string, unknown>): string | undefined {
     switch (body.code) {
         case 'not_found':
             return Object.hasOwn(NOT_FOUND, text('what')) ? NOT_FOUND[text('what')]() : undefined;
+        case 'oauth_client_unknown':
+            return m.error_oauth_client_unknown();
+        case 'oauth_redirect_uri':
+            return m.error_oauth_redirect_uri();
+        case 'oauth_needs_logbook':
+            return m.error_oauth_needs_logbook();
         case 'name_required':
             return m.error_name_required();
         case 'reason_required':

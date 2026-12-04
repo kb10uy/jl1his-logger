@@ -18,9 +18,10 @@ use webauthn_rs::prelude::{DiscoverableAuthentication, PasskeyRegistration};
 
 use crate::{
     store::{
-        StoreError, WriteTx,
+        OAUTH_TOKEN_PREFIX, StoreError, WriteTx,
         access::{self, AdminAccess, Principal, UserAccess},
         account::{
+            oauth::{self as grants},
             session::{self as sessions, SESSION_TTL},
             token::{self as tokens},
             user::{self as users, Role, User},
@@ -124,30 +125,65 @@ impl FromRequestParts<Arc<AppState>> for Admin {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(in crate::web) enum Audience {
+    Api,
+    Mcp,
+}
+
+#[derive(Debug, Clone)]
 pub struct Caller {
     pub principal: Principal,
     pub scopes: Option<Vec<String>>,
     pub session_hash: Option<Vec<u8>>,
 }
 
-impl FromRequestParts<Arc<AppState>> for Caller {
-    type Rejection = ApiError;
-
-    async fn from_request_parts(parts: &mut Parts, state: &Arc<AppState>) -> Result<Caller, ApiError> {
-        let Some(authorization) = parts.headers.get(header::AUTHORIZATION) else {
-            let token = session_token(&parts.headers)?;
+impl Caller {
+    pub(in crate::web) async fn of_bearer(
+        state: &AppState,
+        headers: &HeaderMap,
+        audience: Audience,
+    ) -> Result<Caller, StoreError> {
+        let plaintext = headers
+            .get(header::AUTHORIZATION)
+            .and_then(bearer)
+            .map(str::trim)
+            .ok_or(StoreError::Unauthenticated)?;
+        if plaintext.starts_with(OAUTH_TOKEN_PREFIX) {
+            if audience == Audience::Api {
+                return Err(StoreError::Unauthenticated);
+            }
+            let (principal, grant) = grants::authenticate(&state.db, plaintext).await?;
             return Ok(Caller {
-                principal: sessions::authenticate(&state.db, &token).await?,
-                scopes: None,
-                session_hash: Some(hash_token(&token)),
+                principal,
+                scopes: Some(grant.logbook_ids),
+                session_hash: None,
             });
-        };
-        let plaintext = bearer(authorization).ok_or(StoreError::Unauthenticated)?;
+        }
         let (principal, token) = tokens::authenticate(&state.db, plaintext).await?;
         Ok(Caller {
             principal,
             scopes: Some(token.logbook_ids),
             session_hash: None,
+        })
+    }
+}
+
+impl FromRequestParts<Arc<AppState>> for Caller {
+    type Rejection = ApiError;
+
+    async fn from_request_parts(parts: &mut Parts, state: &Arc<AppState>) -> Result<Caller, ApiError> {
+        if let Some(caller) = parts.extensions.get::<Caller>() {
+            return Ok(caller.clone());
+        }
+        if parts.headers.contains_key(header::AUTHORIZATION) {
+            return Ok(Caller::of_bearer(state, &parts.headers, Audience::Api).await?);
+        }
+        let token = session_token(&parts.headers)?;
+        Ok(Caller {
+            principal: sessions::authenticate(&state.db, &token).await?,
+            scopes: None,
+            session_hash: Some(hash_token(&token)),
         })
     }
 }

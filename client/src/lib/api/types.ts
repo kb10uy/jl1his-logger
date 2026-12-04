@@ -200,6 +200,19 @@ export interface Token {
     last_used_at: string | null;
 }
 
+export interface OAuthGrant {
+    id: string;
+    user_id: string;
+    client_name: string;
+    redirect_host: string;
+    logbook_ids: string[];
+    created_at: string;
+    last_used_at: string | null;
+}
+
+export type OAuthAuthorization =
+    { client_name: string; redirect_host: string; deny: string } | { redirect: string };
+
 export interface FavoriteFrequency {
     id: string;
     freq: string;

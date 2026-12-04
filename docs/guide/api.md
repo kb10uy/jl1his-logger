@@ -20,8 +20,10 @@ endpoint takes a token:
 | `POST /api/auth/login/*`, `POST /api/auth/register/*` | Issued by them | No |
 | `GET /api/me`, `/api/frequencies` | Yes | Yes |
 | `GET /api/logbooks` and everything under `/api/logbooks/{logbook_id}`: Logbooks, Members, Stations, Instruments, QSOs, Lookup, Bulk Changes, Export Batches, ADIF Import, the Event Stream | Yes | Yes, for the Logbooks of its scopes |
-| `POST /api/auth/logout`, `/api/passkeys`, `/api/sessions`, `/api/tokens`, `GET /api/version`, `/api/reference` | Yes | No: `401` |
+| `POST /api/auth/logout`, `/api/passkeys`, `/api/sessions`, `/api/tokens`, `/api/oauth/*`, `GET /api/version`, `/api/reference` | Yes | No: `401` |
 | `/api/admin/*` | Yes, of an admin: `403` for other users | No: `401` |
+
+`/mcp`, the remote MCP endpoint, is not part of this API: see [mcp.md](mcp.md).
 
 A token reaches only the Logbooks of its scopes where its user still has a
 Membership. Under
@@ -182,9 +184,47 @@ manage tokens.
 | `POST /api/tokens` | `{name, logbook_ids}` | `201 {token, plaintext}` |
 | `DELETE /api/tokens/{id}` | | `204`; the token's user or an admin |
 
-The plaintext is shown only in the response that issues it. Every Logbook in
+The plaintext is shown only in the response that issues it. It is `HISLpat_`
+followed by 64 hexadecimal digits; tokens issued before the prefix was added
+have none and keep working. A bearer token starting with `HISLoat_` is an OAuth access
+token, which the native API refuses with `401`. Every Logbook in
 `logbook_ids` needs a Membership of the user, or it is `404`. Another user's
 token is `404` for anyone but an admin.
+
+## OAuth
+
+The server is an OAuth 2.1 authorization server for its MCP endpoint; the
+protocol's own endpoints are described in [mcp.md](mcp.md). These are the
+web client's side of it and take the session cookie only.
+
+| Request | Body | Response |
+| --- | --- | --- |
+| `GET /api/oauth/authorize?...` | | `{client_name, redirect_host, deny}`, or `{redirect}` |
+| `POST /api/oauth/authorize` | The same parameters and `logbook_ids` | `{redirect}` |
+| `GET /api/oauth/grants?user_id=` | | The grants of the signed-in user, or of `user_id` for an admin |
+| `DELETE /api/oauth/grants/{id}` | | `204`; the grant's user or an admin |
+
+The parameters are those of the authorization request the client opened
+`/oauth/authorize` with: `client_id`, `redirect_uri`, `response_type`,
+`code_challenge`, `code_challenge_method`, `state` and `resource`. `GET`
+checks them and answers what to ask the user: the client's name as it
+registered it, the host of the redirect URI, and `deny`, the address to go to
+when the user declines. `POST` records the user's approval for the Logbooks of
+`logbook_ids` and answers the address to go to, which carries the
+authorization code. A fault the client should hear of (a `response_type`
+other than `code`, no `code_challenge` with `S256`, a `resource` other than
+this server's `/mcp`) is `{redirect}` from both, carrying `error`.
+
+A `client_id` that is not registered is `400` with `oauth_client_unknown`, and
+a `redirect_uri` that is not the client's is `400` with `oauth_redirect_uri`;
+neither is ever redirected to. `logbook_ids` needs at least one Logbook
+(`oauth_needs_logbook`), and each needs a Membership of the user, or it is
+`404`.
+
+A grant is `{id, user_id, client_name, redirect_host, logbook_ids, created_at,
+last_used_at}`: one client a user authorized, with the Logbooks it reaches.
+Deleting it ends the client's access at once. Another user's grant is `404`
+for anyone but an admin.
 
 ## Favorite Frequencies
 

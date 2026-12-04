@@ -14,7 +14,11 @@
                 label: m.settings_scope_you(),
                 sections: [
                     { label: m.settings_account(), href: '/settings/account' },
-                    { label: m.settings_tokens(), href: '/settings/tokens' }
+                    {
+                        label: m.settings_tokens(),
+                        href: '/settings/tokens',
+                        tabs: ['/settings/tokens/oauth']
+                    }
                 ]
             },
             {

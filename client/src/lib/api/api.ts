@@ -33,6 +33,8 @@ import type {
     ReferenceVersion,
     Saved,
     ServerVersion,
+    OAuthAuthorization,
+    OAuthGrant,
     Session,
     SplitExported,
     Station,
@@ -136,6 +138,20 @@ export const issueToken = (token: TokenRequest) =>
 
 export const revokeToken = (id: string) =>
     request<void>('DELETE', `/api/tokens/${encodeURIComponent(id)}`);
+
+export const oauthGrants = (userId?: string) =>
+    request<OAuthGrant[]>('GET', ofUser('/api/oauth/grants', userId));
+
+export const revokeOAuthGrant = (id: string) =>
+    request<void>('DELETE', `/api/oauth/grants/${encodeURIComponent(id)}`);
+
+export const oauthAuthorization = (parameters: URLSearchParams) =>
+    request<OAuthAuthorization>('GET', `/api/oauth/authorize?${parameters}`);
+
+export const approveOAuth = (parameters: URLSearchParams, logbookIds: string[]) =>
+    request<{ redirect: string }>('POST', '/api/oauth/authorize', {
+        body: { ...Object.fromEntries(parameters), logbook_ids: logbookIds }
+    });
 
 export const favoriteFrequencies = () => request<FavoriteFrequency[]>('GET', '/api/frequencies');
 

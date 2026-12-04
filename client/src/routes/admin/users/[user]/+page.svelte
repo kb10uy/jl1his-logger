@@ -1,7 +1,14 @@
 <script lang="ts">
     import { page } from '$app/state';
     import * as api from '#lib/api/api.ts';
-    import type { AdminLogbook, AdminUser, Passkey, Session, Token } from '#lib/api/types.ts';
+    import type {
+        AdminLogbook,
+        AdminUser,
+        OAuthGrant,
+        Passkey,
+        Session,
+        Token
+    } from '#lib/api/types.ts';
     import RegistrationLink from '#lib/components/admin/RegistrationLink.svelte';
     import { sectionDetail } from '#lib/components/SectionFrame.svelte';
     import SettingsField from '#lib/components/SettingsField.svelte';
@@ -18,7 +25,8 @@
         | { kind: 'disable' }
         | { kind: 'passkey'; passkey: Passkey }
         | { kind: 'session'; session: Session }
-        | { kind: 'token'; token: Token };
+        | { kind: 'token'; token: Token }
+        | { kind: 'grant'; grant: OAuthGrant };
 
     const detail = sectionDetail();
     const userId = $derived(page.params.user ?? '');
@@ -28,6 +36,7 @@
     let passkeys = $state<Passkey[] | undefined>(undefined);
     let sessions = $state<Session[] | undefined>(undefined);
     let tokens = $state<Token[] | undefined>(undefined);
+    let grants = $state<OAuthGrant[] | undefined>(undefined);
     let logbooks = $state<AdminLogbook[]>([]);
     let busy = $state(false);
     let link = $state<string | undefined>(undefined);
@@ -51,13 +60,14 @@
         user = undefined;
         missing = false;
         link = undefined;
-        passkeys = sessions = tokens = undefined;
+        passkeys = sessions = tokens = grants = undefined;
         try {
-            const [found, keys, live, issued, all] = await Promise.all([
+            const [found, keys, live, issued, granted, all] = await Promise.all([
                 api.getAdminUser(id),
                 api.passkeys(id),
                 api.sessions(id),
                 api.tokens(id),
+                api.oauthGrants(id),
                 api.adminLogbooks()
             ]);
             if (id !== userId) return;
@@ -65,6 +75,7 @@
             passkeys = keys;
             sessions = live;
             tokens = issued;
+            grants = granted;
             logbooks = all;
         } catch (e) {
             if ((e as { status?: number }).status === 404) missing = true;
@@ -133,6 +144,7 @@
                     user = await api.setUserDisabled(target.id, true);
                     sessions = [];
                     tokens = [];
+                    grants = [];
                     link = undefined;
                     toasts.show(m.admin_users_disabled_toast({ callsign: target.callsign }));
                     break;
@@ -151,6 +163,11 @@
                     await api.revokeToken(what.token.id);
                     tokens = (tokens ?? []).filter((t) => t.id !== what.token.id);
                     toasts.show(m.admin_users_token_revoked({ name: what.token.name }));
+                    break;
+                case 'grant':
+                    await api.revokeOAuthGrant(what.grant.id);
+                    grants = (grants ?? []).filter((g) => g.id !== what.grant.id);
+                    toasts.show(m.admin_users_oauth_removed({ name: what.grant.client_name }));
                     break;
             }
         });
@@ -190,6 +207,14 @@
                     title: m.settings_tokens_revoke_title(),
                     description: m.settings_tokens_revoke_description({ name: pending.token.name }),
                     confirm: m.admin_users_revoke()
+                };
+            case 'grant':
+                return {
+                    title: m.settings_oauth_remove_title(),
+                    description: m.settings_oauth_remove_description({
+                        name: pending.grant.client_name
+                    }),
+                    confirm: m.common_remove()
                 };
             default:
                 return { title: '', description: '', confirm: '' };
@@ -357,6 +382,58 @@
                             >{tokens === undefined
                                 ? m.common_loading()
                                 : m.admin_users_no_tokens()}</td
+                        >
+                    </tr>
+                {/each}
+            </tbody>
+        </table>
+    </SettingsSection>
+
+    <SettingsSection title={m.admin_users_oauth()} padded={false}>
+        <table class="w-full border-collapse text-sm">
+            <thead>
+                <tr class="text-left text-2xs text-muted">
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
+                        >{m.settings_oauth_client()}</th
+                    >
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
+                        >{m.admin_users_token_logbooks()}</th
+                    >
+                    <th scope="col" class="border-b border-border px-3 py-1.5 font-medium"
+                        >{m.admin_users_token_last_used()}</th
+                    >
+                    <th scope="col" class="border-b border-border px-3 py-1.5"
+                        ><span class="sr-only">{m.admin_users_actions()}</span></th
+                    >
+                </tr>
+            </thead>
+            <tbody>
+                {#each grants ?? [] as grant (grant.id)}
+                    <tr class="border-b border-surface-2 last:border-b-0">
+                        <td class="px-3 py-1.5">
+                            <span class="block">{grant.client_name}</span>
+                            <span class="block font-mono text-2xs text-muted"
+                                >{grant.redirect_host}</span
+                            >
+                        </td>
+                        <td class="px-3 py-1.5">{logbookNames(grant.logbook_ids)}</td>
+                        <td class="px-3 py-1.5 font-mono text-muted">{day(grant.last_used_at)}</td>
+                        <td class="px-3 py-1 text-right">
+                            <Button
+                                size="sm"
+                                variant="danger"
+                                disabled={busy}
+                                onclick={() => ask({ kind: 'grant', grant })}
+                                >{m.common_remove()}</Button
+                            >
+                        </td>
+                    </tr>
+                {:else}
+                    <tr>
+                        <td colspan="4" class="px-3 py-4 text-muted"
+                            >{grants === undefined
+                                ? m.common_loading()
+                                : m.admin_users_no_oauth()}</td
                         >
                     </tr>
                 {/each}

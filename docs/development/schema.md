@@ -71,8 +71,8 @@ decisions.md.
   `expires_at` to 30 days from now, never past 90 days after `created_at`. `user_agent` is the browser it was
   created from, truncated. Expired rows are deleted when a session is
   created.
-- Disabling a user deletes their `sessions`, `api_tokens` and unused
-  `registration_tokens`; `passkeys` stay.
+- Disabling a user deletes their `sessions`, `api_tokens`, `oauth_grants` and
+  unused `registration_tokens`; `passkeys` stay.
 
 ### `logbooks`
 
@@ -232,6 +232,28 @@ is issued, and access revalidates the Membership on every use. `last_used_at`
 is written at most once a day. Revoking a token deletes the row. Migration 12
 deleted the `wl2` tokens of the former `/wl2` compatibility layer and dropped
 the `kind` column, since every token opens the native API.
+
+### `oauth_clients`, `oauth_grants`, `oauth_grant_scopes`, `oauth_codes`
+
+The OAuth side of `/mcp`, kept apart from `api_tokens`.
+
+- `oauth_clients` is a dynamic client registration: the client's own name and
+  its redirect URIs as a JSON list. Anyone can create one, so a row without a
+  grant is deleted once `idle_since` is a day old. `idle_since` starts as
+  `created_at`, and the trigger `oauth_grants_idle` sets it whenever a grant
+  of the client is deleted, by whatever path, cascades included.
+- `oauth_grants` is one user's authorization of one client, at most one per
+  pair: authorizing again deletes the row and makes a new one. `redirect_uri`
+  is the one the authorization used, which the token request must repeat.
+  `token_hash` is the SHA-256 of the access token and `NULL` until the
+  authorization code has been exchanged; a grant without a token and without
+  a code is deleted with the stale clients. `last_used_at` is written at most
+  once a day.
+- `oauth_grant_scopes` lists the Logbooks of a grant, checked like
+  `api_token_scopes`: access needs the scope and the user's Membership.
+- `oauth_codes` holds the authorization code of a grant, by its SHA-256, with
+  the PKCE challenge and its expiry 10 minutes ahead. The first exchange
+  deletes it, matching or not. A restore deletes them all.
 
 ### `export_batches`, `export_batch_qsos`
 

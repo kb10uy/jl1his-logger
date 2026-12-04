@@ -61,7 +61,7 @@
     "admin_users_enabled": "Enabled {callsign}",
     "admin_users_disabled_toast": "Disabled {callsign}",
     "admin_users_disable_title": "Disable {callsign}?",
-    "admin_users_disable_description": "They can no longer sign in. Their sessions, API tokens and unused registration link are deleted, and enabling them again restores none of these. Their QSOs and memberships stay.",
+    "admin_users_disable_description": "They can no longer sign in. Their sessions, API tokens, OAuth clients and unused registration link are deleted, and enabling them again restores none of these. Their QSOs and memberships stay.",
     "admin_users_registration": "Registration link",
     "admin_users_registration_hint": "A link for the user to register a passkey on their device, valid for 24 hours. Issuing one replaces their unused link; a lost device is replaced the same way.",
     "admin_users_registration_disabled": "Enable the user to issue a link.",
@@ -105,5 +105,8 @@
     "admin_reference_cty_uploading": "Installing…",
     "admin_reference_cty_installed": "Installed CTY version {version}.",
     "admin_reference_cty_not_zip": "Choose a .zip file.",
-    "admin_reference_cty_too_large": "The archive is larger than {max} MiB."
+    "admin_reference_cty_too_large": "The archive is larger than {max} MiB.",
+    "admin_users_oauth": "OAuth clients",
+    "admin_users_no_oauth": "No OAuth clients.",
+    "admin_users_oauth_removed": "Removed {name}"
 }

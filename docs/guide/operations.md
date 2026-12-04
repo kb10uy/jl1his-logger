@@ -31,7 +31,9 @@ Passkeys need HTTPS (or `http://localhost`), so put a TLS-terminating reverse
 proxy in front; it is also where HSTS and any request rate limits belong, since
 the server applies neither. Limit `/api/auth/` above all: a flood of sign-in
 starts can push a sign-in in progress out of the server's table, and the user
-has to start again. `GET /api/health` answers `{"status": "ok"}` while
+has to start again. Limit `/oauth/register` as well, which anyone can call
+(see [mcp.md](mcp.md)); the proxy passes `/mcp`, `/oauth/` and `/.well-known/`
+to the server like everything else. `GET /api/health` answers `{"status": "ok"}` while
 the database can be read, for the proxy or the container runtime to probe.
 
 ## Desktop Client
@@ -237,6 +239,9 @@ makes every client sync again:
 jl1his-logger backup --keep 14                  # into backups/ next to the database
 jl1his-logger restore backups/jl1his-logger-20261022T000000Z.db --yes
 ```
+
+A restore brings back API tokens and OAuth clients that were removed after the
+backup was taken, so it lists both for an admin to review.
 
 Scheduling backups and copying them off the host are left to the host (cron, a
 systemd timer).
