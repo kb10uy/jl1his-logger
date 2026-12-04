@@ -21,6 +21,7 @@ use crate::{
         OAUTH_TOKEN_PREFIX, StoreError, WriteTx,
         access::{self, AdminAccess, Principal, UserAccess},
         account::{
+            oauth::{self as grants},
             session::{self as sessions, SESSION_TTL},
             token::{self as tokens},
             user::{self as users, Role, User},
@@ -124,6 +125,12 @@ impl FromRequestParts<Arc<AppState>> for Admin {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(in crate::web) enum Audience {
+    Api,
+    Mcp,
+}
+
 #[derive(Debug, Clone)]
 pub struct Caller {
     pub principal: Principal,
@@ -132,13 +139,27 @@ pub struct Caller {
 }
 
 impl Caller {
-    pub(in crate::web) async fn of_bearer(state: &AppState, headers: &HeaderMap) -> Result<Caller, StoreError> {
+    pub(in crate::web) async fn of_bearer(
+        state: &AppState,
+        headers: &HeaderMap,
+        audience: Audience,
+    ) -> Result<Caller, StoreError> {
         let plaintext = headers
             .get(header::AUTHORIZATION)
             .and_then(bearer)
             .map(str::trim)
-            .filter(|plaintext| !plaintext.starts_with(OAUTH_TOKEN_PREFIX))
             .ok_or(StoreError::Unauthenticated)?;
+        if plaintext.starts_with(OAUTH_TOKEN_PREFIX) {
+            if audience == Audience::Api {
+                return Err(StoreError::Unauthenticated);
+            }
+            let (principal, grant) = grants::authenticate(&state.db, plaintext).await?;
+            return Ok(Caller {
+                principal,
+                scopes: Some(grant.logbook_ids),
+                session_hash: None,
+            });
+        }
         let (principal, token) = tokens::authenticate(&state.db, plaintext).await?;
         Ok(Caller {
             principal,
@@ -156,7 +177,7 @@ impl FromRequestParts<Arc<AppState>> for Caller {
             return Ok(caller.clone());
         }
         if parts.headers.contains_key(header::AUTHORIZATION) {
-            return Ok(Caller::of_bearer(state, &parts.headers).await?);
+            return Ok(Caller::of_bearer(state, &parts.headers, Audience::Api).await?);
         }
         let token = session_token(&parts.headers)?;
         Ok(Caller {

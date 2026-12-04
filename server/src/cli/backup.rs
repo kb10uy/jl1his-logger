@@ -79,5 +79,15 @@ pub async fn restore(database: &Path, args: &RestoreArgs) -> CliResult<()> {
             token.last_used_at.as_deref().unwrap_or("never")
         );
     }
+    println!("OAuth clients authorized in the restored database; remove any that were removed after the backup:");
+    for grant in &restored.grants {
+        println!(
+            "  {}\t{}\tgranted {}\tlast used {}",
+            grant.callsign,
+            grant.name,
+            grant.created_at,
+            grant.last_used_at.as_deref().unwrap_or("never")
+        );
+    }
     Ok(())
 }

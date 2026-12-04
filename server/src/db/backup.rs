@@ -44,6 +44,7 @@ pub struct Restored {
     pub sessions: u64,
     pub registrations: u64,
     pub tokens: Vec<RestoredToken>,
+    pub grants: Vec<RestoredToken>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, sqlx::FromRow)]
@@ -211,7 +212,13 @@ async fn reset(db: &Db, database: &Path) -> Result<Restored, BackupError> {
     let registrations = sqlx::query("DELETE FROM registration_tokens WHERE used_at IS NULL")
         .execute(&mut *tx)
         .await?;
+    sqlx::query("DELETE FROM oauth_codes").execute(&mut *tx).await?;
     tx.commit().await?;
+    let grants = sqlx::query_as(
+        "SELECT u.callsign, c.name, g.created_at, g.last_used_at          FROM oauth_grants g JOIN oauth_clients c ON c.id = g.client_id JOIN users u ON u.id = g.user_id          WHERE g.token_hash IS NOT NULL ORDER BY u.callsign, g.created_at, g.id",
+    )
+    .fetch_all(db)
+    .await?;
     let tokens = sqlx::query_as(
         "SELECT u.callsign, t.name, t.created_at, t.last_used_at \
          FROM api_tokens t JOIN users u ON u.id = t.user_id ORDER BY u.callsign, t.created_at, t.id",
@@ -225,6 +232,7 @@ async fn reset(db: &Db, database: &Path) -> Result<Restored, BackupError> {
         sessions: sessions.rows_affected(),
         registrations: registrations.rows_affected(),
         tokens,
+        grants,
     })
 }
 
@@ -264,7 +272,15 @@ mod tests {
              VALUES (X'02', 'user', '2026-10-22T00:00:00Z', '2099-01-01T00:00:00Z', NULL),
                     (X'03', 'user', '2026-10-22T00:00:00Z', '2099-01-01T00:00:00Z', '2026-10-22T01:00:00Z');
              INSERT INTO api_tokens (id, user_id, name, token_hash, created_at)
-             VALUES ('token', 'user', 'grayline', X'04', '2026-10-22T00:00:00Z');",
+             VALUES ('token', 'user', 'grayline', X'04', '2026-10-22T00:00:00Z');
+             INSERT INTO oauth_clients (id, name, redirect_uris, created_at, idle_since)
+             VALUES ('client', 'Claude', '[]', '2026-10-22T00:00:00Z', '2026-10-22T00:00:00Z'),
+                    ('pending', 'Pending', '[]', '2026-10-22T00:00:00Z', '2026-10-22T00:00:00Z');
+             INSERT INTO oauth_grants (id, client_id, user_id, redirect_uri, token_hash, created_at)
+             VALUES ('grant', 'client', 'user', 'https://claude.example/cb', X'05', '2026-10-22T00:00:00Z'),
+                    ('asked', 'pending', 'user', 'https://claude.example/cb', NULL, '2026-10-22T00:00:00Z');
+             INSERT INTO oauth_codes (code_hash, grant_id, code_challenge, expires_at)
+             VALUES (X'06', 'asked', 'challenge', '2099-01-01T00:00:00Z');",
         )
         .execute(&db)
         .await
@@ -359,6 +375,15 @@ mod tests {
                 last_used_at: None,
             }]
         );
+        assert_eq!(
+            restored.grants,
+            [RestoredToken {
+                callsign: "JL1HIS".into(),
+                name: "Claude".into(),
+                created_at: NOW.into(),
+                last_used_at: None,
+            }]
+        );
         assert_eq!(fs::read(&source).unwrap(), saved);
         assert!(!sibling(&path, ".restoring").exists());
 
@@ -375,6 +400,11 @@ mod tests {
                 .await
                 .unwrap();
         assert_eq!(left, (0, 1));
+        let codes: i64 = sqlx::query_scalar("SELECT count(*) FROM oauth_codes")
+            .fetch_one(&db)
+            .await
+            .unwrap();
+        assert_eq!(codes, 0);
 
         let snapshot = db::open(restored.snapshot.as_ref().unwrap()).await.unwrap();
         assert_eq!(marks(&snapshot).await, ["after backup", "in backup"]);
@@ -454,7 +484,7 @@ mod tests {
         let restored = restore(&held, &path, &source).await.unwrap();
         assert_eq!(
             restored.migrated.applied,
-            [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+            [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
         );
         assert!(restored.migrated.snapshot.unwrap().is_file());
         assert!(restored.snapshot.unwrap().is_file());

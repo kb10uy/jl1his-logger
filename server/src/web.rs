@@ -2,6 +2,7 @@ mod api;
 mod error;
 mod extract;
 mod mcp;
+mod oauth;
 mod query;
 mod references;
 mod serve;
@@ -120,7 +121,9 @@ pub fn router(state: Arc<AppState>, web_dir: Option<&Path>) -> Router {
     let mcp = Router::new()
         .route_service("/mcp", mcp::service(api.clone()))
         .layer(middleware::from_fn_with_state(state.clone(), mcp::bearer_only))
-        .layer(middleware::from_fn_with_state(state, same_origin_only));
+        .merge(oauth::router())
+        .layer(middleware::from_fn_with_state(state.clone(), same_origin_only))
+        .with_state(state);
     let api = api.merge(mcp);
 
     let app = match web_dir {

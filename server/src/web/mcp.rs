@@ -27,7 +27,12 @@ use uuid::Uuid;
 
 use crate::{
     domain::qso::QsoId,
-    web::{AppState, api::auth::Caller, error::ApiError},
+    web::{
+        AppState,
+        api::auth::{Audience, Caller},
+        error::ApiError,
+        oauth::RESOURCE_METADATA,
+    },
 };
 
 const INSTRUCTIONS: &str = "The QSO log of an amateur radio station. A Logbook holds QSOs, Stations (the places \
@@ -60,7 +65,7 @@ pub(super) fn service(api: Router) -> Service {
 }
 
 pub(super) async fn bearer_only(State(state): State<Arc<AppState>>, mut request: Request, next: Next) -> Response {
-    match Caller::of_bearer(&state, request.headers()).await {
+    match Caller::of_bearer(&state, request.headers(), Audience::Mcp).await {
         Ok(caller) => {
             request.extensions_mut().insert(caller);
             next.run(request).await
@@ -68,9 +73,10 @@ pub(super) async fn bearer_only(State(state): State<Arc<AppState>>, mut request:
         Err(e) => {
             let mut response = ApiError::from(e).into_response();
             if response.status() == StatusCode::UNAUTHORIZED {
-                response
-                    .headers_mut()
-                    .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Bearer"));
+                let challenge = format!("Bearer resource_metadata=\"{}{RESOURCE_METADATA}\"", state.origin);
+                if let Ok(challenge) = HeaderValue::from_str(&challenge) {
+                    response.headers_mut().insert(header::WWW_AUTHENTICATE, challenge);
+                }
             }
             response
         }
@@ -531,14 +537,17 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn takes_an_api_token_and_nothing_else() {
+    async fn takes_a_bearer_token_and_nothing_else() {
         let h = Harness::new().await;
         let session = h.session(&h.world.operator).await;
-        let oauth = format!("{}{}", crate::store::OAUTH_TOKEN_PREFIX, "0".repeat(64));
-        for auth in [Auth::Anonymous, Auth::Session(&session), Auth::Bearer(&oauth)] {
+        let unknown = format!("{}{}", crate::store::OAUTH_TOKEN_PREFIX, "0".repeat(64));
+        for auth in [Auth::Anonymous, Auth::Session(&session), Auth::Bearer(&unknown)] {
             let (status, headers, _) = rpc(&h, auth, "tools/list", json!({})).await;
             assert_eq!(status, StatusCode::UNAUTHORIZED);
-            assert_eq!(headers[header::WWW_AUTHENTICATE], "Bearer");
+            assert_eq!(
+                headers[header::WWW_AUTHENTICATE],
+                "Bearer resource_metadata=\"https://log.example.com/.well-known/oauth-protected-resource/mcp\""
+            );
         }
 
         let token = h.token(&h.world.operator, &[&h.world.logbook.id]).await;

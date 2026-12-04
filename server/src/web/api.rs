@@ -17,7 +17,7 @@ use serde_json::json;
 
 use crate::{
     domain::{adif::ADIF_VERSION, reference::MAX_ARCHIVE_BYTES},
-    web::{AppState, error::ApiError, references},
+    web::{AppState, error::ApiError, oauth, references},
 };
 
 pub(super) fn router() -> Router<Arc<AppState>> {
@@ -44,6 +44,9 @@ pub(super) fn router() -> Router<Arc<AppState>> {
         .route("/api/reference/subdivisions/{dxcc}", get(references::subdivisions))
         .route("/api/tokens", get(auth::token::list).post(auth::token::issue))
         .route("/api/tokens/{id}", delete(auth::token::revoke))
+        .route("/api/oauth/authorize", get(oauth::ask).post(oauth::approve))
+        .route("/api/oauth/grants", get(oauth::grants))
+        .route("/api/oauth/grants/{id}", delete(oauth::revoke))
         .route("/api/frequencies", get(frequency::list).post(frequency::add))
         .route("/api/frequencies/{id}", delete(frequency::remove))
         .route(

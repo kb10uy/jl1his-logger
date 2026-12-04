@@ -164,6 +164,7 @@ pub async fn set_disabled(
         for sql in [
             "DELETE FROM sessions WHERE user_id = ?",
             "DELETE FROM api_tokens WHERE user_id = ?",
+            "DELETE FROM oauth_grants WHERE user_id = ?",
             "DELETE FROM registration_tokens WHERE user_id = ? AND used_at IS NULL",
         ] {
             sqlx::query(sql).bind(user_id).execute(&mut **tx).await?;

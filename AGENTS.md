@@ -96,7 +96,11 @@ shared crate.
   stateless) whose tools read and edit QSOs. A tool is a request to the
   native API made inside the server, so it behaves as its endpoint does;
   add a tool by mapping it onto an endpoint in `server/src/web/mcp.rs`,
-  never by repeating a handler.
+  never by repeating a handler. It takes an API token, or the access token
+  of the server's own OAuth 2.1 (dynamic client registration, authorization
+  code with PKCE, no expiry and no refresh token), whose grants are kept
+  apart from API tokens and open `/mcp` only. Tokens carry a prefix:
+  `HISLpat_`, `HISLoat_`, `HISLoac_`.
 - **SSE, not WebSocket.** Event `id` is `updated_seq`; reconnection uses
   `Last-Event-ID`, and a client that keeps a copy passes its stored cursor as
   `?after=`. The stream carries the whole Logbook unfiltered; clients

@@ -12,6 +12,7 @@ use crate::store::{Fault, StoreError, WriteTx, account::user::Role, new_id, now}
 pub enum Principal {
     User { user_id: String },
     Token { user_id: String, token_id: String },
+    Grant { user_id: String, grant_id: String },
 }
 
 impl Principal {
@@ -23,7 +24,9 @@ impl Principal {
 
     pub(crate) fn user_id(&self) -> &str {
         match self {
-            Principal::User { user_id } | Principal::Token { user_id, .. } => user_id,
+            Principal::User { user_id } | Principal::Token { user_id, .. } | Principal::Grant { user_id, .. } => {
+                user_id
+            }
         }
     }
 }
@@ -208,6 +211,20 @@ pub async fn logbook(
             return Err(StoreError::NotFound("Logbook"));
         }
     }
+    if let Principal::Grant { user_id, grant_id } = principal {
+        let scoped: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM oauth_grants g JOIN oauth_grant_scopes s ON s.grant_id = g.id \
+             WHERE g.id = ? AND g.user_id = ? AND g.token_hash IS NOT NULL AND s.logbook_id = ?)",
+        )
+        .bind(grant_id)
+        .bind(user_id)
+        .bind(logbook_id)
+        .fetch_one(&mut *conn)
+        .await?;
+        if !scoped {
+            return Err(StoreError::NotFound("Logbook"));
+        }
+    }
 
     Ok(LogbookAccess {
         logbook_id: logbook_id.to_owned(),
@@ -220,7 +237,7 @@ pub async fn logbook(
 
 pub async fn admin(conn: &mut SqliteConnection, principal: &Principal) -> Result<AdminAccess, StoreError> {
     let Principal::User { user_id } = principal else {
-        return Err(StoreError::Forbidden("API tokens cannot administer the instance"));
+        return Err(StoreError::Forbidden("tokens cannot administer the instance"));
     };
     let callsign: Option<String> =
         sqlx::query_scalar("SELECT callsign FROM users WHERE id = ? AND role = 'admin' AND disabled_at IS NULL")
@@ -238,7 +255,7 @@ pub async fn admin(conn: &mut SqliteConnection, principal: &Principal) -> Result
 
 pub async fn user(conn: &mut SqliteConnection, principal: &Principal) -> Result<UserAccess, StoreError> {
     let Principal::User { user_id } = principal else {
-        return Err(StoreError::Forbidden("API tokens cannot manage accounts"));
+        return Err(StoreError::Forbidden("tokens cannot manage accounts"));
     };
     let row: Option<(String, String)> =
         sqlx::query_as("SELECT callsign, role FROM users WHERE id = ? AND disabled_at IS NULL")
