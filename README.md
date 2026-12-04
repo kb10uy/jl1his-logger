@@ -61,6 +61,8 @@ For running the application and talking to it:
 - [docs/guide/api.md](docs/guide/api.md) — the native API under `/api`.
 - [docs/guide/query.md](docs/guide/query.md) — the search query syntax of
   the log list and the API.
+- [docs/guide/mcp.md](docs/guide/mcp.md) — the remote MCP endpoint at `/mcp`
+  and its tools.
 - [docs/guide/protocol.md](docs/guide/protocol.md) — what the desktop client
   takes from other programs over UDP.
 

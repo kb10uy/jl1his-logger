@@ -124,25 +124,18 @@ impl FromRequestParts<Arc<AppState>> for Admin {
     }
 }
 
+#[derive(Debug, Clone)]
 pub struct Caller {
     pub principal: Principal,
     pub scopes: Option<Vec<String>>,
     pub session_hash: Option<Vec<u8>>,
 }
 
-impl FromRequestParts<Arc<AppState>> for Caller {
-    type Rejection = ApiError;
-
-    async fn from_request_parts(parts: &mut Parts, state: &Arc<AppState>) -> Result<Caller, ApiError> {
-        let Some(authorization) = parts.headers.get(header::AUTHORIZATION) else {
-            let token = session_token(&parts.headers)?;
-            return Ok(Caller {
-                principal: sessions::authenticate(&state.db, &token).await?,
-                scopes: None,
-                session_hash: Some(hash_token(&token)),
-            });
-        };
-        let plaintext = bearer(authorization)
+impl Caller {
+    pub(in crate::web) async fn of_bearer(state: &AppState, headers: &HeaderMap) -> Result<Caller, StoreError> {
+        let plaintext = headers
+            .get(header::AUTHORIZATION)
+            .and_then(bearer)
             .map(str::trim)
             .filter(|plaintext| !plaintext.starts_with(OAUTH_TOKEN_PREFIX))
             .ok_or(StoreError::Unauthenticated)?;
@@ -151,6 +144,25 @@ impl FromRequestParts<Arc<AppState>> for Caller {
             principal,
             scopes: Some(token.logbook_ids),
             session_hash: None,
+        })
+    }
+}
+
+impl FromRequestParts<Arc<AppState>> for Caller {
+    type Rejection = ApiError;
+
+    async fn from_request_parts(parts: &mut Parts, state: &Arc<AppState>) -> Result<Caller, ApiError> {
+        if let Some(caller) = parts.extensions.get::<Caller>() {
+            return Ok(caller.clone());
+        }
+        if parts.headers.contains_key(header::AUTHORIZATION) {
+            return Ok(Caller::of_bearer(state, &parts.headers).await?);
+        }
+        let token = session_token(&parts.headers)?;
+        Ok(Caller {
+            principal: sessions::authenticate(&state.db, &token).await?,
+            scopes: None,
+            session_hash: Some(hash_token(&token)),
         })
     }
 }

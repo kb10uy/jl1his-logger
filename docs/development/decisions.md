@@ -314,13 +314,15 @@ Dashboards, maps, DX cluster, QRZ / HamQTH integration, CAT on the server (the d
 
 ### Remote MCP
 
-- `/mcp` is a remote MCP server inside the server, on the Streamable HTTP transport through `rmcp`, so that its authorization stays in the store rather than in a second service. It is stateless: each `POST` is answered with JSON, with no MCP session and no server-sent stream, and `GET` is `405`.
-- It takes an OAuth access token or an API token as `Authorization: Bearer`, never the session cookie. The tools reach the Logbooks of the token as the native API does, through the same store operations and authorization.
-- The tools read and edit QSOs only: `list_logbooks`, `list_stations`, `list_instruments`, `search_qsos` (the query syntax of Search, paged as the log list is), `get_qso`, `lookup`, `create_qso`, `update_qso` and `delete_qso`. Bulk changes, ADIF import and export, editing Stations and Instruments, Memberships and administration are not tools. The reading tools are marked read-only and `delete_qso` destructive.
+- `/mcp` is a remote MCP server inside the server, on the Streamable HTTP transport through `rmcp`, so that its authorization stays in the store rather than in a second service. It is stateless: each `POST` is answered with JSON, with no MCP session and no server-sent stream, and `GET` is `405`. `rmcp` checks no `Host`, since the reverse proxy decides which hosts reach the server.
+- It takes an OAuth access token or an API token as `Authorization: Bearer`, never the session cookie. A request without one is `401` with `WWW-Authenticate: Bearer`.
+- A tool is a request to the native API made inside the server: it goes through the API's own router as the caller `/mcp` authenticated, so a tool checks, fills, refuses and answers exactly as its endpoint does, and nothing of a handler is written twice. IDs in the arguments must be UUIDs, so an argument cannot name another path.
+- The tools read and edit QSOs only: `list_logbooks`, `list_stations`, `list_instruments`, `search_qsos` (the query syntax of Search, paged as the log list is), `get_qso`, `lookup`, `create_qso`, `update_qso` and `delete_qso`. Bulk changes, ADIF import and export, editing Stations and Instruments, Memberships and administration are not tools. The reading tools are marked read-only, and `update_qso` and `delete_qso` destructive.
 - `create_qso` generates the UUID v7 itself and returns the duplicate warnings of `POST`. `update_qso` and `delete_qso` require the QSO's `revision`, so a change made since it was read is a conflict rather than overwritten.
+- `update_qso` takes only the fields to change, an empty value removing one, since a model that had to send the whole QSO back would drop the fields it did not repeat. It reads the QSO, merges and sends the result with the given `revision`; the Station and Instrument stay unless given.
 - The description of `search_qsos` carries a summary of the query syntax, and QSO fields are named by their ADIF names, as in the native API.
-- A fault is a tool result with `isError`, carrying the code and parameters of the native API's error body.
-- A write through `/mcp` wakes the streams of its Logbook, as a write under the Logbook's path does. `/oauth/register` and `/oauth/token` wake none, like `/api/auth`.
+- A tool result is the JSON body of the endpoint as text. A fault is that body with `isError`, so it carries the code and parameters of the native API's error; a conflict carries the current QSO. Arguments the tool cannot use are an `isError` result too, with the reason, so that the model can correct them.
+- A write through `/mcp` wakes the streams of its Logbook, being a write under the Logbook's path inside. `/oauth/register` and `/oauth/token` wake none, like `/api/auth`.
 - The check on state-changing requests applies as everywhere: MCP clients are not browsers and send no `Origin`. Nothing at `/mcp` or `/oauth/*` answers CORS.
 
 ### Desktop Client
@@ -356,6 +358,6 @@ Dashboards, maps, DX cluster, QRZ / HamQTH integration, CAT on the server (the d
 
 ## Remaining Work
 
-- Remote MCP and OAuth, as decided above, are not implemented yet; only the prefixes of API tokens and the native API's refusal of `HISLoat_` are.
+- OAuth, as decided above, is not implemented yet: `/mcp` takes API tokens only, and the native API refuses `HISLoat_`.
 
 - The desktop client does not join multicast groups, so WSJT-X shared with JTAlert or GridTracker through one has to send to it directly; and it does not read N1MM Logger+ broadcasts or WSJT-X's `Status`.

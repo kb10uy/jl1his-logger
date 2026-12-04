@@ -23,6 +23,8 @@ endpoint takes a token:
 | `POST /api/auth/logout`, `/api/passkeys`, `/api/sessions`, `/api/tokens`, `GET /api/version`, `/api/reference` | Yes | No: `401` |
 | `/api/admin/*` | Yes, of an admin: `403` for other users | No: `401` |
 
+`/mcp`, the remote MCP endpoint, is not part of this API: see [mcp.md](mcp.md).
+
 A token reaches only the Logbooks of its scopes where its user still has a
 Membership. Under
 `/api/logbooks/{logbook_id}` the caller's Membership is checked before the
