@@ -68,9 +68,6 @@ the issuer. An MCP client finds everything from the `401` of `/mcp`:
 - Nothing here answers CORS, so a client running in a browser page cannot
   use it.
 
-The web client's consent screen is not built yet, so a client cannot
-complete the flow from a browser for now.
-
 ## Tools
 
 Every tool but `list_logbooks` takes `logbook_id`. IDs are the UUIDs the tools

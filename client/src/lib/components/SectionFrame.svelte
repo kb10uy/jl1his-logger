@@ -14,6 +14,7 @@
     export interface Section {
         label: string;
         href: string;
+        tabs?: string[];
     }
 
     export interface Group {
@@ -63,7 +64,11 @@
             )
     );
     const inner = $derived(
-        current !== undefined && page.url.pathname !== current.section.href ? current : undefined
+        current !== undefined &&
+            page.url.pathname !== current.section.href &&
+            !current.section.tabs?.includes(page.url.pathname)
+            ? current
+            : undefined
     );
 </script>
 

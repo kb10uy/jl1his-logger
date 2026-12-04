@@ -358,6 +358,4 @@ Dashboards, maps, DX cluster, QRZ / HamQTH integration, CAT on the server (the d
 
 ## Remaining Work
 
-- The web client has no screens for OAuth yet: the consent screen at `/oauth/authorize`, the OAuth clients tab of API tokens and the grants on a user's Administration screen. The server's side of all three is in place.
-
 - The desktop client does not join multicast groups, so WSJT-X shared with JTAlert or GridTracker through one has to send to it directly; and it does not read N1MM Logger+ broadcasts or WSJT-X's `Status`.

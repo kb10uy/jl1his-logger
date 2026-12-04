@@ -61,7 +61,7 @@
     "admin_users_enabled": "{callsign} を有効にしました",
     "admin_users_disabled_toast": "{callsign} を無効にしました",
     "admin_users_disable_title": "{callsign} を無効にしますか？",
-    "admin_users_disable_description": "サインインできなくなります。セッション、API トークン、未使用の登録リンクは削除され、有効に戻しても復活しません。QSO とメンバーシップはそのまま残ります。",
+    "admin_users_disable_description": "サインインできなくなります。セッション、API トークン、OAuth クライアント、未使用の登録リンクは削除され、有効に戻しても復活しません。QSO とメンバーシップはそのまま残ります。",
     "admin_users_registration": "登録リンク",
     "admin_users_registration_hint": "ユーザーが自分の端末でパスキーを登録するためのリンクです。24 時間有効で、発行すると未使用のリンクは置き換わります。端末をなくしたときも同じ方法で登録し直します。",
     "admin_users_registration_disabled": "リンクを発行するにはユーザーを有効にしてください。",
@@ -105,5 +105,8 @@
     "admin_reference_cty_uploading": "インストール中…",
     "admin_reference_cty_installed": "CTY バージョン {version} をインストールしました。",
     "admin_reference_cty_not_zip": ".zip ファイルを選択してください。",
-    "admin_reference_cty_too_large": "アーカイブが {max} MiB を超えています。"
+    "admin_reference_cty_too_large": "アーカイブが {max} MiB を超えています。",
+    "admin_users_oauth": "OAuth クライアント",
+    "admin_users_no_oauth": "OAuth クライアントはありません。",
+    "admin_users_oauth_removed": "{name} を削除しました"
 }
